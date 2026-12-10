@@ -14,7 +14,10 @@
 
 ## Project Notes
 
-- Package-manager metadata is mixed: `package-lock.json` exists, while `package.json` declares a pnpm engine and Vercel install uses `pnpm install`. Inspect the current lockfiles before installing dependencies.
+- Hosting: Coolify on the owner's Contabo server. A push to `main` deploys automatically. Not Vercel. Server runbook: `C:\Users\User\Desktop\Projects\AutoNinja-tools\contabo-server.md`.
+- Redirects: http to https://www is one permanent hop, set on the server in `/data/coolify/proxy/dynamic/diaramanicure-redirect.yaml` (not in this repo).
+- Package manager: npm with `package-lock.json`. Not pnpm. Keep `next` pinned to an exact version.
+- Removals get their own commit. Never delete a file or feature inside an unrelated commit.
 
 ## SEO Agent Audit
 
