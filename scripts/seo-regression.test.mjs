@@ -63,6 +63,8 @@ function visibleWordCount(html) {
 
 const navbarSource = fs.readFileSync(path.join(root, "components/navbar.tsx"), "utf8")
 expectIncludes(navbarSource, "<details", "language switcher stays collapsed by default")
+expectNotIncludes(navbarSource, "manicure.</span>", "navbar has no wordmark (the hero logo carries the brand)")
+expectNotIncludes(navbarSource, "winter-decor", "navbar has no seasonal SVG decorations")
 
 const home = readBuiltFile(".next/server/pages/index.html")
 expectTitle(home, "Nechty Trnava – jemné gélové nechty a manikúra | diara manicure.", "home Slovak title with brand")
