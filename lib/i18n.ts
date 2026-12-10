@@ -48,7 +48,7 @@ const sk = {
     messengerLabel: "Facebook Messenger",
     whatsappLabel: "WhatsApp",
     visitCta: "Kde nás nájdete",
-    founderImageAlt: "Andrea Hecková - Zakladateľka Diara Manicure Trnava",
+    founderImageAlt: "Andrea Hečková - Zakladateľka Diara Manicure Trnava",
     qualityStart: "Našou prioritou sú",
     qualityHighlight: "kvalitné európske gély",
     qualityEnd: "a precízna práca.",
@@ -226,13 +226,13 @@ const en: TranslationMessages = {
     messengerLabel: "Facebook Messenger",
     whatsappLabel: "WhatsApp",
     visitCta: "Where to find us",
-    founderImageAlt: "Andrea Heckova - Founder of Diara Manicure Trnava",
+    founderImageAlt: "Andrea Hečková - Founder of Diara Manicure Trnava",
     qualityStart: "Our priority is",
     qualityHighlight: "quality European gels",
     qualityEnd: "and precise work.",
     conceptStart: "We are not an express salon,",
     conceptHighlight: "we focus on quality",
-    founderName: "Andrea Hečkova",
+    founderName: "Andrea Hečková",
   },
   services: {
     heading: "Service prices",
@@ -274,7 +274,7 @@ const en: TranslationMessages = {
   about: {
     imageAlt: "Interior of Diara Manicure salon",
     heading: "About us",
-    subheading: "Andrea Hečkova & diara manicure.",
+    subheading: "Andrea Hečková & diara manicure.",
     paragraph1Start:
       "Welcome to our salon, where we care for the beauty and health of your nails with love and professionalism. As the founder of",
     paragraph1End:
@@ -402,13 +402,13 @@ const uk: TranslationMessages = {
     messengerLabel: "Facebook Messenger",
     whatsappLabel: "WhatsApp",
     visitCta: "Де нас знайти",
-    founderImageAlt: "Andrea Heckova - засновниця Diara Manicure Trnava",
+    founderImageAlt: "Andrea Hečková - засновниця Diara Manicure Trnava",
     qualityStart: "Наш пріоритет -",
     qualityHighlight: "якісні європейські гелі",
     qualityEnd: "та точною роботою.",
     conceptStart: "Ми не експрес-салон,",
     conceptHighlight: "ми дбаємо про якість",
-    founderName: "Andrea Hečkova",
+    founderName: "Andrea Hečková",
   },
   services: {
     heading: "Ціни на послуги",
@@ -450,7 +450,7 @@ const uk: TranslationMessages = {
   about: {
     imageAlt: "Інтер'єр салону Diara Manicure",
     heading: "Про нас",
-    subheading: "Andrea Hečkova & diara manicure.",
+    subheading: "Andrea Hečková & diara manicure.",
     paragraph1Start:
       "Ласкаво просимо до нашого салону, де ми з любов'ю та професійністю дбаємо про красу і здоров'я ваших нігтів. Як засновниця",
     paragraph1End:
@@ -578,13 +578,13 @@ const sr: TranslationMessages = {
     messengerLabel: "Facebook Messenger",
     whatsappLabel: "WhatsApp",
     visitCta: "Gde nas možete naći",
-    founderImageAlt: "Andrea Heckova - osnivačica Diara Manicure Trnava",
+    founderImageAlt: "Andrea Hečková - osnivačica Diara Manicure Trnava",
     qualityStart: "Naš prioritet su",
     qualityHighlight: "kvalitetni evropski gelovi",
     qualityEnd: "i preciznim radom.",
     conceptStart: "Nismo ekspresni salon,",
     conceptHighlight: "kvalitet nam je važan",
-    founderName: "Andrea Hečkova",
+    founderName: "Andrea Hečková",
   },
   services: {
     heading: "Cenovnik usluga",
@@ -626,7 +626,7 @@ const sr: TranslationMessages = {
   about: {
     imageAlt: "Enterijer salona Diara Manicure",
     heading: "O nama",
-    subheading: "Andrea Hečkova & diara manicure.",
+    subheading: "Andrea Hečková & diara manicure.",
     paragraph1Start:
       "Dobro došli u naš salon, gde se s ljubavlju i profesionalnošću brinemo o lepoti i zdravlju vaših noktiju. Kao osnivačica",
     paragraph1End:

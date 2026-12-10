@@ -19,7 +19,7 @@ export const siteConfig = {
   // Opening hours, every day. Change here when the salon changes them.
   opens: "08:00",
   closes: "22:00",
-  ownerName: "Andrea Hečkova",
+  ownerName: "Andrea Hečková",
   addressLine1: "Hospodárska 53",
   postalCode: "917 01",
   city: "Trnava",
