@@ -44,4 +44,10 @@ assert.match(
   "mobile booking bar should return after consent is stored",
 )
 
+assert.match(
+  siteRuntime,
+  /const granted = consent && consent\.analyticsStorage === "granted";\s+if \(!clarityLoaded\) \{\s+if \(!granted\) return;/,
+  "Microsoft Clarity must not load without analytics consent",
+)
+
 console.log("runtime regression check passed")

@@ -175,7 +175,7 @@ const sk = {
       },
       {
         title: "Analytické",
-        description: "Google Analytics — anonymné štatistiky návštevnosti a správania.",
+        description: "Google Analytics — anonymné štatistiky návštevnosti a správania. Microsoft Clarity — nahrávky správania a heatmapy.",
       },
       {
         title: "Marketingové",
@@ -353,7 +353,7 @@ const en: TranslationMessages = {
       },
       {
         title: "Analytics",
-        description: "Google Analytics - anonymous traffic and behavior statistics.",
+        description: "Google Analytics - anonymous traffic and behavior statistics. Microsoft Clarity - behavior recordings and heatmaps.",
       },
       {
         title: "Marketing",
@@ -529,7 +529,7 @@ const uk: TranslationMessages = {
       },
       {
         title: "Аналітичні",
-        description: "Google Analytics - анонімна статистика відвідуваності та поведінки.",
+        description: "Google Analytics - анонімна статистика відвідуваності та поведінки. Microsoft Clarity - записи поведінки та теплові карти.",
       },
       {
         title: "Маркетингові",
@@ -705,7 +705,7 @@ const sr: TranslationMessages = {
       },
       {
         title: "Analitički",
-        description: "Google Analytics - anonimna statistika poseta i ponašanja.",
+        description: "Google Analytics - anonimna statistika poseta i ponašanja. Microsoft Clarity - snimci ponašanja i heatmap analize.",
       },
       {
         title: "Marketing",
