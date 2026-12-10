@@ -12,17 +12,18 @@ import { galleryLandingUrl } from "@/lib/gallery-pages"
 import { defaultLanguage, translations } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
 
+const pageTitle = `Gélové nechty obrázky: ${galleryImages.length} inšpirácií z Trnavy`
+const pageDescription = `${galleryImages.length} fotiek gélových nechtov z nášho salónu v Trnave: jemné, francúzske, jednofarebné aj zdobené. Vyberte si vzor a objednajte sa online.`
+
 export const metadata: Metadata = {
-  title: "Galéria nechtov Trnava | Gélové nechty a manikúra",
-  description:
-    "Fotogaléria prác diara manicure. v Trnave: gélové nechty, francúzska manikúra, gél lak a jemné zdobenie nechtov.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: {
     canonical: galleryLandingUrl,
   },
   openGraph: {
-    title: "Galéria nechtov Trnava | diara manicure.",
-    description:
-      "Pozrite si reálne práce zo salónu diara manicure. v Trnave: gélové nechty, francúzska manikúra a jemné zdobenie.",
+    title: pageTitle,
+    description: pageDescription,
     url: galleryLandingUrl,
     type: "website",
     locale: "sk_SK",
@@ -35,8 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galéria nechtov Trnava | diara manicure.",
-    description: "Fotogaléria gélových nechtov, manikúry a jemného zdobenia v Trnave.",
+    title: pageTitle,
+    description: pageDescription,
     images: [galleryImages[0]?.src ?? "/og-image.jpg"],
   },
 }
@@ -88,11 +89,12 @@ export default function GalleryLandingPage() {
                   Späť na úvodnú galériu
                 </Link>
                 <h1 className="text-4xl font-light tracking-tight text-black dark:text-white md:text-6xl">
-                  Galéria nechtov v Trnave
+                  Gélové nechty – obrázky a inšpirácie
                 </h1>
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                  Reálne ukážky práce zo salónu diara manicure. v Trnave. Fotky sú rozdelené
-                  podľa štýlu, aby sa ľahšie hľadali v Google Obrázkoch aj pri výbere pred návštevou.
+                  {galleryImages.length} fotiek skutočných prác zo salónu diara manicure. v Trnave:
+                  jemné gélové nechty v prirodzených odtieňoch, francúzska manikúra, jednofarebné
+                  nechty aj zdobenie. Ak sa vám niektorý vzor páči, ukážte nám fotku pri návšteve.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button asChild className="h-12 rounded-full px-7">

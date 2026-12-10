@@ -65,7 +65,7 @@ const navbarSource = fs.readFileSync(path.join(root, "components/navbar.tsx"), "
 expectIncludes(navbarSource, "<details", "language switcher stays collapsed by default")
 
 const home = readBuiltFile(".next/server/pages/index.html")
-expectTitle(home, "Nechty Trnava – gélové nechty a manikúra | diara manicure.", "home Slovak title with brand")
+expectTitle(home, "Nechty Trnava – jemné gélové nechty a manikúra | diara manicure.", "home Slovak title with brand")
 expectNotIncludes(home, "name=\"keywords\"", "home has no keyword meta")
 expectNotIncludes(home, "\"Nechty Trnava\"", "salon schema has no keyword alternate names")
 expectIncludes(home, "application/ld+json", "home JSON-LD")
@@ -142,7 +142,7 @@ expectNotIncludes(home, "Najjednoduchšia voľba: poukaz 50", "home does not car
 
 
 const galleryLanding = readBuiltFile(".next/server/app/galeria.html")
-expectTitle(galleryLanding, "Galéria nechtov Trnava | Gélové nechty a manikúra", "gallery title")
+expectTitle(galleryLanding, "Gélové nechty obrázky: 110 inšpirácií z Trnavy", "gallery title")
 expectCanonical(galleryLanding, `${baseUrl}/galeria`, "gallery canonical")
 expectOgUrl(galleryLanding, `${baseUrl}/galeria`, "gallery og:url")
 expectIncludes(galleryLanding, "ImageGallery", "gallery ImageGallery schema")

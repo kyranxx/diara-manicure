@@ -27,27 +27,27 @@ type HomePageProps = {
 
 const seoByLanguage: Record<Language, { title: string; description: string; ogLocale: string }> = {
   sk: {
-    title: "Nechty Trnava – gélové nechty a manikúra | diara manicure.",
+    title: "Nechty Trnava – jemné gélové nechty a manikúra | diara manicure.",
     description:
-      "Nechtové štúdio v Trnave, Hospodárska 53. Gélové nechty, gél lak a manikúra · 5,0 ★ na Google aj Bookio · parkovanie zdarma · voľné termíny online.",
+      "Jemné gélové nechty v Trnave: prirodzený vzhľad, francúzska aj zdobenie. Fotky na inšpiráciu, 5,0 ★ na Google aj Bookio, voľné termíny online.",
     ogLocale: "sk_SK",
   },
   en: {
     title: "Gel nails and manicure in Trnava | diara manicure.",
     description:
-      "Professional manicure and gel nails in Trnava. View prices, available appointments, nail services and gift vouchers.",
+      "Natural-looking gel nails and manicure in Trnava. See photos of our work, prices and free appointments online.",
     ogLocale: "en_US",
   },
   uk: {
     title: "Гелеві нігті та манікюр у Трнаві | diara manicure.",
     description:
-      "Професійний манікюр і гелеві нігті у Трнаві. Перегляньте ціни, вільні терміни, послуги та подарункові ваучери.",
+      "Ніжні гелеві нігті та манікюр у Трнаві. Перегляньте фото наших робіт, ціни та вільні терміни онлайн.",
     ogLocale: "uk_UA",
   },
   sr: {
     title: "Gel nokti i manikir u Trnavi | diara manicure.",
     description:
-      "Profesionalni manikir i gel nokti u Trnavi. Pogledajte cenovnik, slobodne termine, usluge i poklon vaučere.",
+      "Prirodni gel nokti i manikir u Trnavi. Pogledajte fotografije naših radova, cenovnik i slobodne termine online.",
     ogLocale: "sr_RS",
   },
 }
