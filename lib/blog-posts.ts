@@ -22,6 +22,26 @@ export const blogAuthor = "Andrea Hečková"
 
 const posts: BlogPost[] = [
   {
+    slug: "vianocne-nechty-2026",
+    title: "Vianočné nechty 2026: červená, bordová, trblietky a biela francúzska",
+    seoTitle: "Vianočné nechty 2026: nápady na sviatky",
+    shortTitle: "Vianočné nechty 2026",
+    description:
+      "Vianočné a zimné nechty 2026 zo salóna v Trnave: červená, bordová, trblietky na Silvestra aj biela francúzska. Fotky našich prác a tipy na termín.",
+    published: "2026-12-10",
+    modified: "2026-12-10",
+    image: "/gelove-nechty-trnava-gallery-36.jpg",
+    imageAlt: "Červené gélové nechty so zlatou líniou",
+    readMinutes: 4,
+    keyPoints: [
+      "Na Vianoce u nás vedie červená a bordová, často so zlatým alebo trblietavým detailom.",
+      "Na Silvestra klientky volia trblietky, holografický lesk alebo jeden strieborný necht.",
+      "Biela francúzska manikúra a perleť sa hodia tým, ktoré chcú nechty nosiť aj po sviatkoch.",
+      "Gélové nechty vydržia 3 až 4 týždne, takže jedna návšteva pred Vianocami stačí aj na Silvestra.",
+    ],
+    services: ["gelove-nechty-trnava", "gel-lak-trnava"],
+  },
+  {
     slug: "kolko-stoja-gelove-nechty-trnava",
     title: "Koľko stoja gélové nechty v Trnave? Aktuálne ceny a čo v nich je",
     seoTitle: "Koľko stoja gélové nechty v Trnave?",

@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Check, X } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
 
 // Article bodies, keyed by slug from lib/blog-posts.ts. Plain h2/h3/p/ul are styled by the article page.
 
@@ -223,6 +224,111 @@ export const blogContent: Record<string, ReactNode> = {
                 Ak vaše nechty po odstránení pôsobia slabo, nemusíte čakať, kým zosilnejú. Spevnenie prirodzených
                 nechtov gélom ich ochráni pred lámaním, kým odrastú.
             </Tip>
+        </>
+    ),
+
+    "vianocne-nechty-2026": (
+        <>
+            <p className="text-xl leading-relaxed">
+                V decembri robíme v salóne <strong>diara manicure.</strong> na Hospodárskej 53 v Trnave hlavne
+                červenú, bordovú a všetko, čo sa leskne. Do článku sme vybrali fotky z nášho salóna, ktoré sa hodia na
+                Vianoce aj na Silvestra. Ak ešte neviete, čo si dať na sviatky, môžu vám pomôcť.
+            </p>
+
+            <h2>Červená na Vianoce</h2>
+            <p>
+                Červená k Vianociam patrí a stále je to najčastejšia voľba. Väčšinou ju robíme jednofarebnú s vysokým
+                leskom. Kto chce niečo navyše, dostane na jeden necht zlatú líniu alebo medené trblietky.
+            </p>
+            <Photos
+                items={[
+                    ["80", "Klasické červené nechty"],
+                    ["36", "Červené so zlatou líniou"],
+                    ["111", "Červené s medenými trblietkami"],
+                ]}
+            />
+
+            <h2>Bordová a tmavé vínové odtiene</h2>
+            <p>
+                Klientky, ktoré majú radšej tmavšie farby, si v zime vyberajú bordovú. Vyzerá dobre na krátkych aj na
+                dlhých mandľových nechtoch a pôsobí o niečo pokojnejšie ako jasná červená. Zaujímavá je aj kombinácia
+                bordového mramoru s bordovými francúzskymi špičkami.
+            </p>
+            <Photos
+                items={[
+                    ["39", "Bordové nechty s leskom"],
+                    ["7", "Tmavobordové dlhé nechty"],
+                    ["97", "Bordový mramor a francúzske špičky"],
+                ]}
+            />
+
+            <h2>Trblietky na Silvestra</h2>
+            <p>
+                Na Silvestra si klientky pýtajú viac lesku. Niekomu stačí jeden trblietavý necht, iné chcú všetky
+                nechty holografické. Strieborné trblietky sa dajú dať aj k ružovej alebo bordovej, vďaka čomu nechty
+                nepôsobia prehnane ani v januári.
+            </p>
+            <Photos
+                items={[
+                    ["33", "Holografické trblietavé nechty"],
+                    ["114", "Ružové a bordové so striebornými trblietkami"],
+                    ["116", "Ružové so strieborným trblietavým nechtom"],
+                ]}
+            />
+
+            <h2>Biela francúzska a perleť</h2>
+            <p>
+                Ak nechcete výraznú farbu, zimu vám pripomenie biela. Klasická francúzska manikúra sa hodí k
+                sviatočným šatám aj do práce. Perleťová biela je jemnejšia a pripomína sneh. Na sviatky k nej môžeme
+                pridať tenké zlaté linky.
+            </p>
+            <Photos
+                items={[
+                    ["47", "Biela francúzska manikúra"],
+                    ["68", "Perleťové biele nechty"],
+                    ["76", "Francúzska manikúra so zlatými linkami"],
+                ]}
+            />
+
+            <Tip title="Kedy sa objednať pred sviatkami">
+                Gélové nechty vydržia 3 až 4 týždne. Keď prídete v týždni pred Vianocami, budete ich mať pekné cez
+                sviatky aj na Silvestra. Termín si radšej rezervujte s predstihom, voľné časy vidíte online.
+            </Tip>
+
+            <h2>Ako si vybrať sviatočné nechty</h2>
+            <ul>
+                <li>Na Štedrý deň a rodinné návštevy sa najviac hodí červená alebo bordová.</li>
+                <li>Na silvestrovskú oslavu trblietky, holografický lesk alebo jeden strieborný necht.</li>
+                <li>
+                    Ak chcete nechty nosiť aj v januári, zvoľte bielu francúzsku alebo perleť. Po sviatkoch nepôsobia
+                    ako zabudnutá vianočná dekorácia.
+                </li>
+            </ul>
+            <p>
+                Jemné zdobenie, napríklad zlatá línia, bodky alebo jeden trblietavý necht, je v cene služby.
+                Náročnejší dizajn je za príplatok podľa {priceLink}. Ďalšie nápady nájdete v našej{" "}
+                <Link href="/galeria" className="text-primary hover:underline">
+                    galérii
+                </Link>
+                . Ak ste niekde videli dizajn, ktorý sa vám páči, pokojne nám ukážte fotku.
+            </p>
+
+            <h2>Nechty ako vianočný darček</h2>
+            <p>
+                Hľadáte darček pre mamu, sestru alebo kamarátku? Môžete jej darovať návštevu u nás.{" "}
+                <Link href="/darcekove-poukazy" className="text-primary hover:underline">
+                    Darčekový poukaz na nechty
+                </Link>{" "}
+                kúpite online, zaplatíte kartou a príde emailom, takže sa hodí aj ako darček na poslednú chvíľu.
+                Obdarovaná si potom sama vyberie službu aj termín.
+            </p>
+            <p>
+                Na vlastné vianočné nechty sa môžete{" "}
+                <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    objednať online
+                </a>
+                . Pri salóne je parkovanie zadarmo, platiť môžete kartou a kávu vám radi pripravíme.
+            </p>
         </>
     ),
 

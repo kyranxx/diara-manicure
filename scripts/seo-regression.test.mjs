@@ -93,6 +93,11 @@ if (visibleWordCount(blog) < 170) {
 
 const articles = [
   {
+    file: ".next/server/app/blog/vianocne-nechty-2026.html",
+    url: `${baseUrl}/blog/vianocne-nechty-2026`,
+    title: "Vianočné nechty 2026: nápady na sviatky | diara manicure.",
+  },
+  {
     file: ".next/server/app/blog/ako-dlho-vydrzia-gelove-nechty.html",
     url: `${baseUrl}/blog/ako-dlho-vydrzia-gelove-nechty`,
     title: "Ako dlho vydržia gélové nechty? | diara manicure.",
@@ -117,7 +122,7 @@ for (const article of articles) {
 const giftCard = readBuiltFile(".next/server/app/darcekove-poukazy.html")
 expectCanonical(giftCard, `${baseUrl}/darcekove-poukazy`, "gift card canonical")
 expectOgUrl(giftCard, `${baseUrl}/darcekove-poukazy`, "gift card og:url")
-expectIncludes(giftCard, '<meta name="twitter:title" content="Darčekový poukaz Trnava | Nechty a manikúra"', "gift card twitter title")
+expectIncludes(giftCard, '<meta name="twitter:title" content="Poukaz na nechty Trnava | Darčekový poukaz na Vianoce"', "gift card twitter title")
 expectIncludes(giftCard, "darcekovy-poukaz-na-nechty-trnava.jpg", "gift card uses SEO image filename")
 expectIncludes(giftCard, "utm_campaign=darcekove_poukazy", "gift card outbound links carry campaign attribution")
 expectIncludes(giftCard, "Darčekový poukaz od 30", "gift card has sticky buy bar copy")

@@ -15,14 +15,14 @@ import { siteConfig } from "@/lib/site-config"
 const pageUrl = `${siteConfig.baseUrl}/darcekove-poukazy`
 
 export const metadata: Metadata = {
-  title: "Darčekový poukaz Trnava | Nechty a manikúra",
+  title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
   description:
-    "Darčekový poukaz v Trnave na nechty, manikúru, gél lak alebo gélové nechty. Kozmetický poukaz pre ženu kúpite online cez Bookio.",
+    "Darčekový poukaz na nechty, gél lak alebo manikúru v Trnave. Kúpite online, zaplatíte kartou a príde hneď emailom. Tip na vianočný darček.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Darčekový poukaz Trnava | Nechty a manikúra",
+    title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
     description:
       "Darčekový poukaz na nechty, manikúru, gél lak alebo gélové nechty v Trnave.",
     url: pageUrl,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Darčekový poukaz Trnava | Nechty a manikúra",
+    title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
     description:
       "Darčekový poukaz na nechty, manikúru, gél lak alebo gélové nechty v Trnave.",
     images: [giftCardImagePath],
