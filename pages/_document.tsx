@@ -16,7 +16,7 @@ export default class MyDocument extends Document {
       <Html lang={meta.htmlLang}>
         <Head>
           <Script id="theme-init" strategy="beforeInteractive">
-            {'try{document.documentElement.classList.toggle("dark",window.localStorage.getItem("theme")==="dark")}catch(_){}'}
+            {'try{document.documentElement.classList.toggle("dark",window.localStorage.getItem("theme")==="dark")}catch(_){}var m=new Date().getMonth();if(m<2||m>10)document.documentElement.classList.add("winter")'}
           </Script>
         </Head>
         <body>

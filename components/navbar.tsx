@@ -1,3 +1,4 @@
+import { Reindeer, SantaHat } from "@/components/winter-decor"
 import { Globe2, Menu, Moon, Sun } from "lucide-react"
 import { FacebookIcon, InstagramIcon } from "@/components/social-icons"
 import { defaultLanguage, languages, translations, type Language, type TranslationMessages } from "@/lib/i18n"
@@ -109,8 +110,10 @@ export function Navbar({ language = defaultLanguage, t = translations[defaultLan
       <nav className="relative z-50 w-full bg-beige dark:bg-[#050403]">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         <a href={languageHomeHref(language)} className="flex-shrink-0 group">
-          <span className="text-lg font-light tracking-tighter transition-colors group-hover:text-primary sm:text-xl">
+          <span className="relative inline-block whitespace-nowrap text-lg font-light tracking-tighter transition-colors group-hover:text-primary sm:text-xl">
+            <SantaHat />
             diara <span className="font-medium text-primary">manicure.</span>
+            <Reindeer />
           </span>
         </a>
 

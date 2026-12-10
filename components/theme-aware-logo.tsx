@@ -24,7 +24,7 @@ export function ThemeAwareLogo({
         alt={alt}
         width={width}
         height={height}
-        className={`${className ?? ""} dark:hidden`}
+        className={`${className ?? ""} winter-logo dark:hidden`}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? "eager" : "lazy"}
         decoding="async"

@@ -45,6 +45,8 @@ export default function RootLayout({
                 window.localStorage.getItem("theme") === "dark"
               );
             } catch (_) {}
+            var m = new Date().getMonth();
+            if (m < 2 || m > 10) document.documentElement.classList.add("winter");
           `}
         </Script>
       </head>
