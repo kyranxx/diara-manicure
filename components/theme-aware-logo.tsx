@@ -20,18 +20,18 @@ export function ThemeAwareLogo({
   return (
     <>
       <Image
-        src="/logo_winter_day_t-780.webp"
+        src="/logo_xmas_day_t-780.webp"
         alt={alt}
         width={width}
         height={height}
-        className={`${className ?? ""} winter-logo dark:hidden`}
+        className={`${className ?? ""} dark:hidden`}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         sizes={sizes}
       />
       <Image
-        src="/logo_winter_night_t-780.webp"
+        src="/logo_xmas_night_t-780.webp"
         alt={alt}
         width={width}
         height={height}
