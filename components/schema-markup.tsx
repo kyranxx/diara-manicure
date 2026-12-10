@@ -50,6 +50,13 @@ const SchemaMarkup = () => {
         "closes": siteConfig.closes
       }
     ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": siteConfig.googleRating.ratingValue,
+      "reviewCount": siteConfig.googleRating.reviewCount,
+      "bestRating": 5,
+      "worstRating": 1
+    },
     "priceRange": "€€",
     "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
     "currenciesAccepted": "EUR",

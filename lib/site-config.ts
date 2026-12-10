@@ -13,6 +13,8 @@ export const siteConfig = {
   facebookUrl: "https://facebook.com/diaramanicure",
   googleReviewsUrl: "https://maps.google.com/?cid=5984038043773138982",
   googleWriteReviewUrl: "https://g.page/r/CSZ4hWHlkgtTEBM/review",
+  // Google Maps rating, copied by hand from the Maps profile (the API token expired). Last checked 2026-12-10.
+  googleRating: { ratingValue: 5, reviewCount: 82 },
   quickbookUrl: "https://quickbook.sk/nechty/diara-manicure",
   // Opening hours, every day. Change here when the salon changes them.
   opens: "08:00",
