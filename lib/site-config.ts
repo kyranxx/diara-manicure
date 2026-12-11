@@ -24,7 +24,7 @@ export const siteConfig = {
   postalCode: "917 01",
   city: "Trnava",
   country: "Slovensko",
-  contentSignal: "ai-train=no, search=yes, ai-input=no",
+  contentSignal: "ai-train=no, search=yes, ai-input=yes",
   mcpServerName: "diara-manicure-public",
   mcpServerVersion: "1.0.0",
   mcpProtocolVersion: "2025-06-18",
