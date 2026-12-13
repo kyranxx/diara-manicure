@@ -87,8 +87,9 @@ const nextConfig = {
         destination: 'https://www.diaramanicure.sk/:path*',
         statusCode: 308,
       },
-      // Short link printed on flyers (Dec 2026). Temporary redirect so the target can change later.
-      { source: '/poukaz', destination: '/darcekove-poukazy', permanent: false },
+      // Short link printed on flyers (Dec 2026): straight to the Bookio gift card shop.
+      // Temporary redirect so the target can change later.
+      { source: '/poukaz', destination: 'https://services.bookio.com/diaramanicure/gift-cards#/', permanent: false },
       // Thin per-occasion and per-style pages merged into their main pages (Nov 2026).
       { source: '/darcekove-poukazy/:slug', destination: '/darcekove-poukazy', permanent: true },
       { source: '/galeria/:slug', destination: '/galeria', permanent: true },
