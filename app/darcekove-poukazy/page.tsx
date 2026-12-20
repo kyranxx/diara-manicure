@@ -113,7 +113,7 @@ export default function GiftCardPage() {
         name: "Akú hodnotu poukazu vybrať?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ak si nie ste istý, hodnota 50 € je jednoduchá stredná voľba. V Bookio sú dostupné aj hodnoty 30 €, 40 € a 100 €.",
+          text: "Ak si nie ste istý, hodnota 50 € je jednoduchá stredná voľba. V Bookio sú dostupné aj hodnoty 40 € a 100 €.",
         },
       },
       {
@@ -144,7 +144,7 @@ export default function GiftCardPage() {
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-primary/20 bg-white/95 px-4 py-3 shadow-[0_-12px_30px_rgba(0,0,0,0.14)] backdrop-blur dark:bg-[#050403]/95">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-sm font-medium text-black dark:text-white">Darčekový poukaz od 30 €</p>
+              <p className="text-sm font-medium text-black dark:text-white">Darčekový poukaz od 40 €</p>
               <p className="text-xs text-muted-foreground">Online kúpa cez Bookio, doručenie emailom.</p>
             </div>
             <Button
@@ -194,13 +194,13 @@ export default function GiftCardPage() {
                       </GiftCardTrackedLink>
                     </Button>
                     <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-                      Najjednoduchšia voľba je 50 €. Dostupné sú aj hodnoty 30 €, 40 € a 100 €.
+                      Najjednoduchšia voľba je 50 €. Dostupné sú aj hodnoty 40 € a 100 €.
                     </p>
                   </div>
 
                   <div className="mt-7 grid gap-3 text-sm text-black dark:text-white sm:grid-cols-3">
                     {[
-                      ["Od 30 €", "hodnoty 30, 40, 50, 100 €"],
+                      ["Od 40 €", "hodnoty 40, 50 a 100 €"],
                       ["Emailom", "bez osobného vyzdvihnutia"],
                       ["Na služby", "manikúra, gél lak, gélové nechty"],
                     ].map(([title, text]) => (
@@ -264,7 +264,7 @@ export default function GiftCardPage() {
                   <Check className="mb-4 size-5 text-primary" />
                   <h2 className="text-lg font-medium">Hodnoty podľa rozpočtu</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    V Bookio sú dostupné poukazy v hodnotách 30 €, 40 €, 50 € a 100 €.
+                    V Bookio sú dostupné poukazy v hodnotách 40 €, 50 € a 100 €.
                   </p>
                 </div>
                 <div className="rounded-xl border border-primary/10 bg-beige/55 p-6 dark:bg-card">
@@ -300,7 +300,7 @@ export default function GiftCardPage() {
                 {[
                   {
                     title: "1. Vyberte hodnotu",
-                    text: "30 €, 40 €, 50 € alebo 100 € podľa rozpočtu.",
+                    text: "40 €, 50 € alebo 100 € podľa rozpočtu.",
                   },
                   {
                     title: "2. Zaplaťte kartou",

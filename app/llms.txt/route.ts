@@ -40,7 +40,7 @@ Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechto
 
 ## Darčekové poukazy
 
-- [Darčekové poukazy](${siteConfig.giftCardPageUrl}): Darčekový poukaz v Trnave na profesionálnu manikúru, gél lak a gélové nechty. Vhodné ako kozmetický poukaz, narodeninový darček, darček na meniny, darček pre manželku, priateľku, mamu, sestru alebo kolegyňu z Trnavy a okolia. Hodnoty 30 €, 40 €, 50 € a 100 €. Doručenie emailom.
+- [Darčekové poukazy](${siteConfig.giftCardPageUrl}): Darčekový poukaz v Trnave na profesionálnu manikúru, gél lak a gélové nechty. Vhodné ako kozmetický poukaz, narodeninový darček, darček na meniny, darček pre manželku, priateľku, mamu, sestru alebo kolegyňu z Trnavy a okolia. Hodnoty 40 €, 50 € a 100 €. Doručenie emailom.
 - [Kúpiť poukaz online](${siteConfig.giftCardUrl}): Priamy odkaz na nákup darčekového poukazu cez Bookio.
 
 ## Kontakt a navigácia

@@ -70,7 +70,6 @@ Poukaz je vhodný ako darček pre manželku, priateľku, mamu, sestru alebo kole
 
 ## Dostupné hodnoty
 
-- 30 €
 - 40 €
 - 50 €
 - 100 €
