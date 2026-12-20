@@ -24,6 +24,7 @@ type HomePageProps = {
   language: Language
   services: ServiceData[]
   reviewsData: ReviewsData
+  showGiftCardPromo: boolean
 }
 
 const seoByLanguage: Record<Language, { title: string; description: string; ogLocale: string }> = {
@@ -57,7 +58,7 @@ function languagePath(language: Language) {
   return language === defaultLanguage ? "" : `/${language}`
 }
 
-export function HomePage({ language, services, reviewsData }: HomePageProps) {
+export function HomePage({ language, services, reviewsData, showGiftCardPromo }: HomePageProps) {
   const t = translations[language]
   const meta = getLanguageMeta(language)
   const seo = seoByLanguage[language]
@@ -106,7 +107,7 @@ export function HomePage({ language, services, reviewsData }: HomePageProps) {
         <Navbar language={language} t={t} />
 
         <main id="main-content" tabIndex={-1}>
-          <Hero bookingUrl={bookingUrl} t={t} />
+          <Hero bookingUrl={bookingUrl} t={t} showGiftCardPromo={showGiftCardPromo} />
           <Services services={services} bookingUrl={bookingUrl} t={t} />
           <GalleryShell t={t} />
           <GoogleReviewsMarquee t={t} reviewsData={reviewsData} />

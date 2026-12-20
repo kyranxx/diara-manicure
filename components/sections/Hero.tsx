@@ -1,8 +1,9 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { GiftCardTrackedLink } from "@/components/gift-card-tracked-link"
 import { ThemeAwareLogo } from "@/components/theme-aware-logo"
 import { MessengerIcon, WhatsAppIcon } from "@/components/social-icons"
-import { MapPin, Phone } from "lucide-react"
+import { MapPin, Phone, ShoppingBasket } from "lucide-react"
 import type { TranslationMessages } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
 
@@ -11,6 +12,7 @@ import { siteConfig } from "@/lib/site-config"
 interface HeroProps {
     bookingUrl: string
     t: TranslationMessages
+    showGiftCardPromo: boolean
 }
 
 function InfoLine({ text, className = "" }: { text: string; className?: string }) {
@@ -36,7 +38,7 @@ function SlovakFlagIcon() {
     )
 }
 
-export function Hero({ bookingUrl, t }: HeroProps) {
+export function Hero({ bookingUrl, t, showGiftCardPromo }: HeroProps) {
     return (
         <section className="relative min-h-[auto] md:min-h-[90vh] xl:min-h-[860px] flex flex-col justify-start pt-20 md:pt-20 pb-10 items-center text-center px-6 overflow-hidden bg-beige dark:bg-[#050403]">
             {/* Background Elements */}
@@ -45,7 +47,7 @@ export function Hero({ bookingUrl, t }: HeroProps) {
                 <div className="absolute top-[40%] -right-[10%] size-[40%] rounded-full bg-gradient-to-bl from-primary/5 to-transparent blur-3xl" />
             </div>
 
-            <div className="relative mx-auto mt-12 mb-24 w-full max-w-[470px] sm:max-w-[540px] md:mt-4 md:mb-12 md:max-w-[780px]">
+            <div className={`relative mx-auto mt-12 w-full max-w-[470px] sm:max-w-[540px] md:mt-4 md:max-w-[780px] ${showGiftCardPromo ? "mb-8" : "mb-24 md:mb-12"}`}>
                 <ThemeAwareLogo
                     alt={t.hero.logoAlt}
                     width={1536}
@@ -55,6 +57,21 @@ export function Hero({ bookingUrl, t }: HeroProps) {
                     sizes="(max-width: 640px) 470px, (max-width: 768px) 540px, 780px"
                 />
             </div>
+
+            {showGiftCardPromo ? (
+                <div className="relative mx-auto mb-12 flex w-full max-w-lg flex-col items-center gap-4 rounded-[2rem] border border-primary/20 bg-white/80 px-6 py-5 shadow-lg dark:bg-card">
+                    <div>
+                        <p className="text-2xl font-light tracking-tight text-black dark:text-white md:text-3xl">{t.giftCards.label}</p>
+                        <p className="mt-1 text-base text-muted-foreground">40 €, 50 €, 100 € · {t.giftCards.delivery}</p>
+                    </div>
+                    <Button asChild className="h-14 w-full rounded-full px-8 text-lg sm:w-auto">
+                        <GiftCardTrackedLink source="home_top_christmas">
+                            <ShoppingBasket className="size-5" aria-hidden="true" />
+                            {t.giftCards.buyCta}
+                        </GiftCardTrackedLink>
+                    </Button>
+                </div>
+            ) : null}
 
             <div className="max-w-2xl mx-auto relative">
                 {/* Price tag hidden for now */}
