@@ -8,11 +8,15 @@ import { Footer } from "@/components/sections/Footer"
 import { Button } from "@/components/ui/button"
 import { GiftCardPageAnalytics } from "@/components/gift-card-page-analytics"
 import { GiftCardTrackedLink } from "@/components/gift-card-tracked-link"
-import { giftCardImagePath } from "@/lib/gift-card-pages"
+import { getReviewsData, googleRating } from "@/lib/bookio-reviews"
+import { giftCardImagePath, giftCardPromoImagePath, isGiftCardPromoActive } from "@/lib/gift-card-pages"
 import { defaultLanguage, translations } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
 
 const pageUrl = `${siteConfig.baseUrl}/darcekove-poukazy`
+
+// Keeps the Bookio rating fresh and drops the Christmas photo after 24 December.
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
@@ -46,8 +50,16 @@ export const metadata: Metadata = {
   },
 }
 
-export default function GiftCardPage() {
+export default async function GiftCardPage() {
   const t = translations[defaultLanguage]
+  const promo = isGiftCardPromoActive()
+  const { bookioRating } = await getReviewsData()
+  const ratings = [
+    { name: "Google", logo: "/google-logo.svg", width: 20, className: "size-5", ...googleRating },
+    ...(bookioRating
+      ? [{ name: "Bookio", logo: "/bookio-logo.svg", width: 66, className: "h-4 w-auto dark:invert", ...bookioRating }]
+      : []),
+  ]
 
   const pageSchema = {
     "@context": "https://schema.org",
@@ -164,20 +176,35 @@ export default function GiftCardPage() {
             <div className="mx-auto max-w-5xl">
               <Link
                 href="/"
-                className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary md:mb-8"
               >
                 <ArrowLeft className="size-4" />
                 Späť na hlavnú stránku
               </Link>
 
-              <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:items-center">
+              <div className="grid gap-6 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10">
                 <div>
-                  <p className="mb-3 text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="mb-3 hidden text-sm font-medium uppercase tracking-wide text-muted-foreground md:block">
                     Darčekový poukaz Trnava
                   </p>
-                  <h1 className="max-w-3xl text-4xl font-light tracking-tight text-black dark:text-white md:text-5xl">
+                  <h1 className="max-w-3xl text-3xl font-light tracking-tight text-black dark:text-white md:text-5xl">
                     Darčekový poukaz v Trnave na nechty a manikúru
                   </h1>
+                  <div className="mt-4 space-y-2 text-sm text-black dark:text-white">
+                    <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                      {ratings.map(({ name, logo, width, className, average, total }) => (
+                        <li key={name} className="flex items-center gap-1.5">
+                          <Image src={logo} alt={name} width={width} height={20} className={className} />
+                          <span className="font-semibold">{average}</span>
+                          <span aria-hidden="true" className="text-amber-500">
+                            {"★".repeat(Math.round(Number(average.replace(",", "."))))}
+                          </span>
+                          <span className="text-muted-foreground">({total})</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>Slovenský salón, parkovanie a káva zdarma</p>
+                  </div>
                   <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
                     Rýchly kozmetický poukaz pre ženu, ktorá má rada upravené ruky.
                     Kúpite ho online, príde emailom a obdarovaná si sama vyberie službu aj termín.
@@ -194,6 +221,7 @@ export default function GiftCardPage() {
                       </GiftCardTrackedLink>
                     </Button>
                     <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                      {promo && "Vyberte hodnotu, zaplaťte kartou a poukaz príde emailom. "}
                       Najjednoduchšia voľba je 50 €. Dostupné sú aj hodnoty 40 € a 100 €.
                     </p>
                   </div>
@@ -228,23 +256,25 @@ export default function GiftCardPage() {
                   </div>
                 </div>
 
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm dark:bg-card">
+                <div className="relative order-first aspect-[16/9] overflow-hidden md:order-none md:aspect-[4/3] rounded-2xl border border-primary/10 bg-white shadow-sm dark:bg-card">
                   <Image
-                    src={giftCardImagePath}
+                    src={promo ? giftCardPromoImagePath : giftCardImagePath}
                     alt="Darčekový poukaz na nechty v Trnave od diara manicure."
                     fill
                     className="object-cover"
                     priority
                     sizes="(max-width: 768px) 100vw, 520px"
                   />
-                  <div className="absolute inset-x-4 bottom-4 rounded-xl bg-white/92 p-4 shadow-lg backdrop-blur dark:bg-[#050403]/92">
-                    <p className="text-sm font-medium text-black dark:text-white">
-                      Online kúpa cez Bookio
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      Vyberte hodnotu, zaplaťte kartou a poukaz príde emailom.
-                    </p>
-                  </div>
+                  {!promo && (
+                    <div className="absolute inset-x-4 bottom-4 rounded-xl bg-white/92 p-4 shadow-lg backdrop-blur dark:bg-[#050403]/92">
+                      <p className="text-sm font-medium text-black dark:text-white">
+                        Online kúpa cez Bookio
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        Vyberte hodnotu, zaplaťte kartou a poukaz príde emailom.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

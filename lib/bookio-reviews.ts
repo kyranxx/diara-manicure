@@ -7,10 +7,17 @@ type BookioRatingsPage = { data?: { ratings?: BookioRating[]; total?: number } }
 export type ReviewsData = {
   reviews: PublicGoogleReview[]
   sourceLabel: string
+  /** Ready to print, e.g. "5,0"; null when Bookio cannot be reached. */
+  bookioRating: { average: string; total: number } | null
 }
 
-const { ratingValue, reviewCount } = siteConfig.googleRating
-const googleLabel = `Google ★ ${ratingValue.toFixed(1).replace(".", ",")} (${reviewCount})`
+const formatRating = (value: number) => value.toFixed(1).replace(".", ",")
+
+export const googleRating = {
+  average: formatRating(siteConfig.googleRating.ratingValue),
+  total: siteConfig.googleRating.reviewCount,
+}
+const googleLabel = `Google ★ ${googleRating.average} (${googleRating.total})`
 
 // Public endpoint behind the Bookio booking widget; 10 ratings per page.
 const ratingsUrl = (offset: number) =>
@@ -54,14 +61,16 @@ export async function getReviewsData(): Promise<ReviewsData> {
         googleMapsUri: siteConfig.bookingUrl,
       }))
     const average = ratings.reduce((sum, rating) => sum + Number(rating.average || 0), 0) / ratings.length
+    const bookioRating = { average: formatRating(average), total }
     const data = {
       reviews: [...verifiedGoogleReviews, ...bookioReviews],
-      sourceLabel: `${googleLabel} · Bookio ★ ${average.toFixed(1).replace(".", ",")} (${total})`,
+      sourceLabel: `${googleLabel} · Bookio ★ ${bookioRating.average} (${total})`,
+      bookioRating,
     }
     cached = { at: Date.now(), data }
     return data
   } catch (error) {
     console.error(error)
-    return { reviews: verifiedGoogleReviews, sourceLabel: googleLabel }
+    return { reviews: verifiedGoogleReviews, sourceLabel: googleLabel, bookioRating: null }
   }
 }
