@@ -3,7 +3,6 @@ import SchemaMarkup from "@/components/schema-markup"
 import { AnalyticsRuntime } from "@/components/analytics-runtime"
 import { CookieConsentMarkup } from "@/components/cookie-consent-markup"
 import { Navbar } from "@/components/navbar"
-import { SnowfallScript } from "@/components/snowfall-script"
 import { WebMcpScript } from "@/components/webmcp-script"
 import { MobileBookingBar } from "@/components/mobile-booking-bar"
 import { About } from "@/components/sections/About"
@@ -123,7 +122,6 @@ export function HomePage({ language, services, reviewsData, showGiftCardPromo }:
       <SchemaMarkup />
       <WebMcpScript />
       <AnalyticsRuntime />
-      <SnowfallScript />
       <CookieConsentMarkup t={t.cookie} />
     </>
   )

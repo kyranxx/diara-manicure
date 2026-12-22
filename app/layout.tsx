@@ -4,7 +4,6 @@ import Script from "next/script"
 import "./globals.css"
 import { AnalyticsRuntime } from "@/components/analytics-runtime"
 import { CookieConsentMarkup } from "@/components/cookie-consent-markup"
-import { SnowfallScript } from "@/components/snowfall-script"
 import { WebMcpScript } from "@/components/webmcp-script"
 import { defaultLanguage, translations } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
@@ -52,7 +51,6 @@ export default function RootLayout({
         <WebMcpScript />
         <AnalyticsRuntime />
         {children}
-        <SnowfallScript />
         <CookieConsentMarkup t={t.cookie} />
       </body>
     </html>
