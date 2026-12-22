@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { GiftCardTrackedLink } from "@/components/gift-card-tracked-link"
 import { getReviewsData } from "@/lib/bookio-reviews"
 import { defaultLanguage, translations } from "@/lib/i18n"
-import { getServicePage, servicePageUrl, servicePages } from "@/lib/service-pages"
+import { fillFaqPrices, getServicePage, servicePageUrl, servicePages } from "@/lib/service-pages"
 import { getServices } from "@/lib/services"
 import { siteConfig } from "@/lib/site-config"
 
@@ -80,12 +80,13 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
   const url = servicePageUrl(page.slug)
   const [priceList, { reviews }] = await Promise.all([getServices(), getReviewsData()])
   const prices = priceList.filter((item) => page.priceMatch.test(item.title))
+  const faqs = fillFaqPrices(page.faqs, priceList)
   const matchingReviews = reviews.filter((review) => page.reviewMatch.test(review.text))
   const serviceReviews = (matchingReviews.length ? matchingReviews : reviews).slice(0, 4)
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: page.faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -255,7 +256,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
             <div className="mx-auto max-w-4xl">
               <h2 className="text-3xl font-light tracking-tight text-black dark:text-white">Časté otázky</h2>
               <div className="mt-6 space-y-6">
-                {page.faqs.map((faq) => (
+                {faqs.map((faq) => (
                   <div key={faq.question}>
                     <h3 className="text-lg font-medium text-black dark:text-white">{faq.question}</h3>
                     <p className="mt-2 leading-relaxed text-muted-foreground">{faq.answer}</p>

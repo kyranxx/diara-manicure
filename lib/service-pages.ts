@@ -19,7 +19,23 @@ export type ServicePage = {
   priceMatch: RegExp
   /** Matches review texts about this service. */
   reviewMatch: RegExp
-  faqs: Array<{ question: string; answer: string }>
+  /** `{price:text}` in an answer becomes the live price of the price list item whose title contains the text. */
+  faqs: Faq[]
+}
+
+type Faq = { question: string; answer: string }
+
+/** Fills in live prices; a question whose price is no longer in the price list is left out. */
+export function fillFaqPrices(faqs: Faq[], priceList: Array<{ title: string; price: string }>): Faq[] {
+  return faqs.flatMap((faq) => {
+    let missing = false
+    const answer = faq.answer.replace(/\{price:([^}]+)\}/g, (_, text: string) => {
+      const price = priceList.find((item) => item.title.toLowerCase().includes(text.toLowerCase()))?.price.trim()
+      if (!price) missing = true
+      return (price ?? "").replace(/\s*€$/, " €")
+    })
+    return missing ? [] : [{ question: faq.question, answer }]
+  })
 }
 
 const locationFaq = {
@@ -77,6 +93,26 @@ export const servicePages: ServicePage[] = [
         question: "Ako dlho trvá modelácia gélových nechtov?",
         answer: "Nové gélové nechty trvajú približne 1,5 až 2 hodiny. Doplnenie je zvyčajne rýchlejšie.",
       },
+      {
+        question: "Čo ak sa mi zlomí necht?",
+        answer:
+          "Zavolajte alebo napíšte SMS a dohodneme sa na termíne. Výmena, oprava alebo predĺženie nechtu mimo doplnenia stojí {price:mimo doplnenia}.",
+      },
+      {
+        question: "Robíte aj dlhé gélové nechty?",
+        answer:
+          "Áno, nechty predlžujeme na šablóny. Za extrémne dlhé nechty je príplatok {price:extrémne dlhé}.",
+      },
+      {
+        question: "Odstránite aj akrylové nechty z iného salónu?",
+        answer:
+          "Áno. Odstránenie akrylových nechtov bez ďalšej modelácie stojí {price:odstránenie akrylových}. Ak chcete akryl len zbrúsiť pri doplnení, príplatok je {price:zbrúsenie akrylu}.",
+      },
+      {
+        question: "Je zdobenie v cene?",
+        answer:
+          "Výber farby, francúzska manikúra a jemné zdobenie sú v cene nových gélových nechtov, doplnenia aj spevnenia. Za extra dizajn je príplatok {price:extra dizajn}.",
+      },
       locationFaq,
       bookingFaq,
     ],
@@ -133,6 +169,11 @@ export const servicePages: ServicePage[] = [
         question: "Pre aké nechty je gél lak vhodný?",
         answer:
           "Gél lak je vhodný najmä na krátke prirodzené nechty, ktoré chcete spevniť a mať na nich farbu bez predlžovania.",
+      },
+      {
+        question: "Mám krátke a slabé nechty. Čo si mám vybrať?",
+        answer:
+          "Na krátke nechty sa hodí gélová báza s gél lakom za {price:gélová báza}. Druhá možnosť je spevnenie prirodzených nechtov gélom za {price:spevnenie prirodzených}. Obe služby zahŕňajú detailnú manikúru aj výber farby.",
       },
       locationFaq,
       bookingFaq,
