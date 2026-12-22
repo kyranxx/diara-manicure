@@ -50,6 +50,12 @@ const bookingFaq = {
     "Termín si rezervujete online cez Bookio, kde vidíte všetky voľné termíny. Platiť môžete v hotovosti aj kartou.",
 }
 
+const cancelFaq = {
+  question: "Môžem termín zrušiť alebo presunúť?",
+  answer:
+    "Áno, kedykoľvek. Dajte nám, prosím, vedieť čo najskôr, aby sme miesto mohli ponúknuť inej zákazníčke.",
+}
+
 export const servicePages: ServicePage[] = [
   {
     slug: "gelove-nechty-trnava",
@@ -115,6 +121,7 @@ export const servicePages: ServicePage[] = [
       },
       locationFaq,
       bookingFaq,
+      cancelFaq,
     ],
     relatedArticles: [
       {
@@ -177,6 +184,7 @@ export const servicePages: ServicePage[] = [
       },
       locationFaq,
       bookingFaq,
+      cancelFaq,
     ],
     relatedArticles: [
       {
@@ -230,6 +238,7 @@ export const servicePages: ServicePage[] = [
       },
       locationFaq,
       bookingFaq,
+      cancelFaq,
     ],
     relatedArticles: [
       {
