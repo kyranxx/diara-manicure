@@ -9,7 +9,6 @@ function read(relativePath) {
 }
 
 const analyticsRuntime = read("components/analytics-runtime.tsx")
-const mobileBookingBar = read("components/mobile-booking-bar.tsx")
 const siteRuntime = read("components/site-runtime-script.ts")
 
 assert.match(
@@ -29,19 +28,9 @@ assert.doesNotMatch(
 )
 
 assert.match(
-  mobileBookingBar,
-  /data-mobile-booking-bar/,
-  "mobile booking bar should expose a stable hook for consent visibility",
-)
-assert.match(
-  siteRuntime,
-  /mobileBookingBar\.hidden = open/,
-  "cookie consent should hide the mobile booking bar while the banner is open",
-)
-assert.match(
   siteRuntime,
   /setBannerOpen\(false\)/,
-  "mobile booking bar should return after consent is stored",
+  "cookie banner should close after consent is stored",
 )
 
 assert.match(

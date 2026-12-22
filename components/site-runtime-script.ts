@@ -102,11 +102,9 @@ export const siteRuntimeScript = String.raw`
   function initCookieBanner() {
     const banner = document.getElementById("cookie-consent");
     if (!banner) return;
-    const mobileBookingBar = document.querySelector("[data-mobile-booking-bar]");
 
     function setBannerOpen(open) {
       banner.hidden = !open;
-      if (mobileBookingBar) mobileBookingBar.hidden = open;
     }
 
     if (!readConsent()) {

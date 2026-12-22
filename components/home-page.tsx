@@ -4,7 +4,6 @@ import { AnalyticsRuntime } from "@/components/analytics-runtime"
 import { CookieConsentMarkup } from "@/components/cookie-consent-markup"
 import { Navbar } from "@/components/navbar"
 import { WebMcpScript } from "@/components/webmcp-script"
-import { MobileBookingBar } from "@/components/mobile-booking-bar"
 import { About } from "@/components/sections/About"
 import { Contact } from "@/components/sections/Contact"
 import { FAQ } from "@/components/sections/FAQ"
@@ -102,7 +101,7 @@ export function HomePage({ language, services, reviewsData, showGiftCardPromo }:
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={socialImageUrl} />
       </Head>
-      <div className="min-h-screen bg-background pb-20 text-foreground selection:bg-primary/20 md:pb-0">
+      <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
         <Navbar language={language} t={t} />
 
         <main id="main-content" tabIndex={-1}>
@@ -117,7 +116,6 @@ export function HomePage({ language, services, reviewsData, showGiftCardPromo }:
         </main>
 
         <Footer t={t} />
-        <MobileBookingBar href={bookingUrl} label={t.hero.bookingCta} />
       </div>
       <SchemaMarkup />
       <WebMcpScript />
