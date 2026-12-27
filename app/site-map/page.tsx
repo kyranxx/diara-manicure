@@ -4,6 +4,8 @@ import sitemap from '../sitemap'
 export const metadata: Metadata = {
     title: 'Mapa stránky | Diara Manicure',
     description: 'Prehľad verejných stránok, služieb, galérie a článkov Diara Manicure.',
+    // Only a helper page for visitors, not a search result.
+    robots: { index: false, follow: true },
 }
 
 function labelForUrl(url: string) {

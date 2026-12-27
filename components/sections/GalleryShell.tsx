@@ -1,5 +1,6 @@
 import type { TranslationMessages } from "@/lib/i18n"
 import { galleryCategories, galleryImageAlt, galleryImageSrc, gallerySectionImageIds } from "@/lib/gallery"
+import { siteConfig } from "@/lib/site-config"
 import { InstagramIcon } from "@/components/social-icons"
 import { Button } from "@/components/ui/button"
 import { ZoomIn } from "lucide-react"
@@ -78,7 +79,7 @@ export function GalleryShell({ t }: { t: TranslationMessages }) {
               <Link href="/galeria">{t.gallery.fullGalleryCta}</Link>
             </Button>
             <a
-              href="https://instagram.com/diaramanicure"
+              href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="instagram-gradient-border inline-flex h-16 items-center gap-2 rounded-2xl px-10 text-xl font-normal shadow-sm md:h-20 md:px-12"

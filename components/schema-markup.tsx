@@ -17,10 +17,11 @@ const SchemaMarkup = () => {
   // LocalBusiness Schema with enhanced data
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "NailSalon",
+    "@type": ["NailSalon", "Organization"],
     "@id": "https://www.diaramanicure.sk/#beautysalon",
     "name": "diara manicure.",
     "alternateName": "Diara Manicure",
+    "logo": "https://www.diaramanicure.sk/logo_spring_day.jpg",
     "image": [
       "https://www.diaramanicure.sk/logo_spring_day.jpg",
       ...galleryImageObjects.slice(0, 12).map((image) => image.contentUrl)
@@ -60,7 +61,6 @@ const SchemaMarkup = () => {
     "priceRange": "€€",
     "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
     "currenciesAccepted": "EUR",
-    "acceptsReservations": true,
     "amenityFeature": [
       {
         "@type": "LocationFeatureSpecification",
@@ -130,8 +130,8 @@ const SchemaMarkup = () => {
       ]
     },
     "sameAs": [
-      "https://www.instagram.com/diaramanicure",
-      "https://www.facebook.com/diaramanicure",
+      siteConfig.instagramUrl,
+      siteConfig.facebookUrl,
       siteConfig.googleReviewsUrl,
       siteConfig.bookingUrl,
       siteConfig.quickbookUrl
@@ -139,23 +139,19 @@ const SchemaMarkup = () => {
     "areaServed": [
       {
         "@type": "City",
-        "name": "Trnava",
-        "addressCountry": "SK"
+        "name": "Trnava"
       },
       {
         "@type": "City",
-        "name": "Piešťany",
-        "addressCountry": "SK"
+        "name": "Piešťany"
       },
       {
         "@type": "City",
-        "name": "Hlohovec",
-        "addressCountry": "SK"
+        "name": "Hlohovec"
       },
       {
         "@type": "City",
-        "name": "Galanta",
-        "addressCountry": "SK"
+        "name": "Galanta"
       }
     ],
     "founder": {

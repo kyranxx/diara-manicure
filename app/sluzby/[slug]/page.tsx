@@ -12,7 +12,7 @@ import { getReviewsData } from "@/lib/bookio-reviews"
 import { defaultLanguage, translations } from "@/lib/i18n"
 import { fillFaqPrices, getServicePage, servicePageUrl, servicePages } from "@/lib/service-pages"
 import { getServices } from "@/lib/services"
-import { siteConfig } from "@/lib/site-config"
+import { salonSchema, siteConfig } from "@/lib/site-config"
 
 type ServiceRouteProps = {
   params: Promise<{
@@ -100,24 +100,10 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
     description: page.description,
     url,
     image: `${siteConfig.baseUrl}${page.image}`,
-    provider: {
-      "@type": "NailSalon",
-      "@id": `${siteConfig.baseUrl}/#beautysalon`,
-      name: siteConfig.name,
-      telephone: siteConfig.phone,
-      url: siteConfig.baseUrl,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.addressLine1,
-        addressLocality: siteConfig.city,
-        postalCode: siteConfig.postalCode,
-        addressCountry: "SK",
-      },
-    },
+    provider: salonSchema,
     areaServed: {
       "@type": "City",
       name: "Trnava",
-      addressCountry: "SK",
     },
     offers: {
       "@type": "Offer",

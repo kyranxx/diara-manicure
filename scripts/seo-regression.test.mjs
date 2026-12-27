@@ -220,6 +220,11 @@ const robots = readBuiltFile(".next/server/app/robots.txt.body")
 expectNotIncludes(robots.toLowerCase(), "nosnippet", "robots keeps snippets enabled")
 expectIncludes(robots, `${baseUrl}/image-sitemap.xml`, "robots advertises image sitemap")
 
+for (const page of ["ako-dlho-vydrzia-gelove-nechty", "vianocne-nechty-2026"]) {
+  expectIncludes(readBuiltFile(`.next/server/app/blog/${page}.html`), '"streetAddress":"Hospodárska 53"', `${page}: publisher has an address`)
+}
+expectIncludes(readBuiltFile(".next/server/app/site-map.html"), 'content="noindex, follow"', "HTML site map stays out of search")
+
 // Every gallery photo a built page points to must exist in public/ (some files are .jpg, some .jpeg).
 for (const file of fs.readdirSync(".next/server/app", { recursive: true })) {
   if (!String(file).endsWith(".html")) continue

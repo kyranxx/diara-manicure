@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { CheckCircle2, Instagram, Facebook } from "lucide-react"
 import { useEffect } from "react"
 import { ThemeAwareLogo } from "@/components/theme-aware-logo"
+import { siteConfig } from "@/lib/site-config"
 
 interface WindowWithGtag extends Window {
     gtag?: (command: string, action: string, params: Record<string, string>) => void
@@ -91,7 +92,7 @@ export default function ThankYouPage() {
 
                         <div className="flex gap-6">
                             <a
-                                href="https://instagram.com/diaramanicure"
+                                href={siteConfig.instagramUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="p-3 rounded-full bg-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm"
@@ -100,7 +101,7 @@ export default function ThankYouPage() {
                                 <Instagram className="size-6 text-zinc-600 hover:text-zinc-400" />
                             </a>
                             <a
-                                href="https://facebook.com/diaramanicure"
+                                href={siteConfig.facebookUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="p-3 rounded-full bg-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm"

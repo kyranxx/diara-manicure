@@ -12,7 +12,7 @@ import { blogAuthor, blogPostUrl, blogPosts, blogUrl, formatBlogDate, getBlogPos
 import { defaultLanguage, translations } from "@/lib/i18n"
 import { getServicePage } from "@/lib/service-pages"
 import { getServices } from "@/lib/services"
-import { siteConfig } from "@/lib/site-config"
+import { salonSchema, siteConfig } from "@/lib/site-config"
 
 type BlogRouteProps = { params: Promise<{ slug: string }> }
 
@@ -76,12 +76,7 @@ export default async function BlogArticlePage({ params }: BlogRouteProps) {
         dateModified: post.modified,
         inLanguage: "sk-SK",
         author: { "@type": "Person", name: blogAuthor },
-        publisher: {
-            "@type": "NailSalon",
-            "@id": `${siteConfig.baseUrl}/#beautysalon`,
-            name: siteConfig.name,
-            url: siteConfig.baseUrl,
-        },
+        publisher: salonSchema,
     }
 
     const breadcrumbSchema = {
