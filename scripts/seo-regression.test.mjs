@@ -220,4 +220,13 @@ const robots = readBuiltFile(".next/server/app/robots.txt.body")
 expectNotIncludes(robots.toLowerCase(), "nosnippet", "robots keeps snippets enabled")
 expectIncludes(robots, `${baseUrl}/image-sitemap.xml`, "robots advertises image sitemap")
 
+// Every gallery photo a built page points to must exist in public/ (some files are .jpg, some .jpeg).
+for (const file of fs.readdirSync(".next/server/app", { recursive: true })) {
+  if (!String(file).endsWith(".html")) continue
+  const html = readBuiltFile(`.next/server/app/${String(file).replaceAll("\\", "/")}`)
+  for (const [photo] of html.matchAll(/gelove-nechty-trnava-gallery-\d+\.jpe?g/g)) {
+    if (!fs.existsSync(`public/${photo}`)) throw new Error(`${file}: missing photo ${photo}`)
+  }
+}
+
 console.log("SEO regression checks passed.")

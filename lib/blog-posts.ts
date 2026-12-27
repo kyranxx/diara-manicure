@@ -1,3 +1,4 @@
+import { galleryImageSrc } from "@/lib/gallery"
 import { siteConfig } from "@/lib/site-config"
 
 // Article metadata only (no JSX), so the proxy and markdown routes can import it cheaply.
@@ -30,7 +31,7 @@ const posts: BlogPost[] = [
       "Vianočné a zimné nechty 2026 zo salóna v Trnave: červená, bordová, trblietky na Silvestra aj biela francúzska. Fotky našich prác a tipy na termín.",
     published: "2026-12-10",
     modified: "2026-12-10",
-    image: "/gelove-nechty-trnava-gallery-36.jpg",
+    image: galleryImageSrc("36"),
     imageAlt: "Červené gélové nechty so zlatou líniou",
     readMinutes: 4,
     keyPoints: [
@@ -50,7 +51,7 @@ const posts: BlogPost[] = [
       "Aktuálne ceny gélových nechtov, gél laku a manikúry v Trnave. Čo je v cene, kedy sa platí príplatok a ako vybrať správnu službu.",
     published: "2026-11-07",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-109.jpg",
+    image: galleryImageSrc("109"),
     imageAlt: "Nude francúzska manikúra s bielymi špičkami a čiernym zdobením",
     readMinutes: 4,
     keyPoints: [
@@ -71,7 +72,7 @@ const posts: BlogPost[] = [
       "Prečo gél lak nikdy neodlupovať, ako prebieha šetrné odstránenie v salóne a čo robiť, keď sa vám gél odlúpi doma.",
     published: "2026-11-07",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-107.jpg",
+    image: galleryImageSrc("107"),
     imageAlt: "Krátke bordové gélové nechty",
     readMinutes: 5,
     keyPoints: [
@@ -91,7 +92,7 @@ const posts: BlogPost[] = [
       "Bordová, hnedá, bronzová cat eye aj tmavozelená. Jesenné nechty 2026 z nášho salóna v Trnave s fotkami a tipmi na výber.",
     published: "2026-11-07",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-103.jpg",
+    image: galleryImageSrc("103"),
     imageAlt: "Bordové a oranžovo-červené gélové nechty s trblietkami",
     readMinutes: 4,
     keyPoints: [
@@ -111,7 +112,7 @@ const posts: BlogPost[] = [
       "Kedy sa objednať na nechty pred svadbou alebo plesom, aké tvary a farby vydržia celý večer a ako sa pripraviť na návštevu.",
     published: "2026-11-07",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-104.jpg",
+    image: galleryImageSrc("104"),
     imageAlt: "Ružové ombré gélové nechty s jemnými trblietkami",
     readMinutes: 5,
     keyPoints: [
@@ -131,7 +132,7 @@ const posts: BlogPost[] = [
       "Profesionálny sprievodca výdržou gélových nechtov, starostlivosťou a správnym intervalom doplnenia od diara manicure. v Trnave.",
     published: "2026-01-05",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-102.jpg",
+    image: galleryImageSrc("102"),
     imageAlt: "Bordové dlhé mandľové gélové nechty",
     readMinutes: 7,
     keyPoints: [
@@ -151,7 +152,7 @@ const posts: BlogPost[] = [
       "Porovnanie gél laku a gélovej modelácie. Výdrž, čas, pevnosť a pre koho sa ktorá služba hodí. Poradíme v salóne diara manicure. v Trnave.",
     published: "2026-01-05",
     modified: "2026-11-07",
-    image: "/gelove-nechty-trnava-gallery-108.jpg",
+    image: galleryImageSrc("108"),
     imageAlt: "Mliečne ružové mandľové gélové nechty",
     readMinutes: 8,
     keyPoints: [

@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Check, X } from "lucide-react"
+import { galleryImageSrc } from "@/lib/gallery"
 import { siteConfig } from "@/lib/site-config"
 
 // Article bodies, keyed by slug from lib/blog-posts.ts. Plain h2/h3/p/ul are styled by the article page.
@@ -47,7 +48,7 @@ function Photos({ items }: { items: [string, string][] }) {
                 <figure key={id} className="!m-0">
                     <div className="relative aspect-square overflow-hidden rounded-xl">
                         <Image
-                            src={`/gelove-nechty-trnava-gallery-${id}.jpg`}
+                            src={galleryImageSrc(id)}
                             alt={alt}
                             fill
                             className="object-cover"
