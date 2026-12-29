@@ -228,9 +228,13 @@ expectIncludes(readBuiltFile(".next/server/app/site-map.html"), 'content="noinde
 // Opening hours, prices and questions: the same facts in the text and in the structured data.
 expectIncludes(home, "Po – Pia 8:00 – 20:00", "home shows the opening hours")
 expectIncludes(home, '"dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"', "salon schema hours")
-for (const [, question] of home.matchAll(/"@type":"Question","name":"([^"]+)"/g)) {
-  expectIncludes(home.replace(/<script[\s\S]*?<\/script>/g, ""), question, "home shows every question from its FAQ schema")
+function expectVisibleQuestions(html, label) {
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, "")
+  for (const [, question] of html.matchAll(/"@type":"Question","name":"([^"]+)"/g)) {
+    expectIncludes(visible, question, `${label} shows every question from its FAQ schema`)
+  }
 }
+expectVisibleQuestions(home, "home")
 const priceArticle = readBuiltFile(".next/server/app/blog/kolko-stoja-gelove-nechty-trnava.html")
 expectTitle(priceArticle, "Gélové nechty v Trnave: cena a cenník | diara manicure.", "price article title")
 expectIncludes(priceArticle, "<table", "price article has the price table")
@@ -243,6 +247,7 @@ for (const file of fs.readdirSync(".next/server/app", { recursive: true })) {
   if (!String(file).endsWith(".html")) continue
   const html = readBuiltFile(`.next/server/app/${String(file).replaceAll("\\", "/")}`)
   expectNotIncludes(html, "{price:", `${file}: price placeholder left in the page`)
+  expectVisibleQuestions(html, file)
   for (const [photo] of html.matchAll(/gelove-nechty-trnava-gallery-\d+\.jpe?g/g)) {
     if (!fs.existsSync(`public/${photo}`)) throw new Error(`${file}: missing photo ${photo}`)
   }

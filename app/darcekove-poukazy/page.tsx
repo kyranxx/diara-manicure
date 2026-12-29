@@ -50,6 +50,25 @@ export const metadata: Metadata = {
   },
 }
 
+// Shown on the page and sent to Google: the two have to match.
+const faqs = [
+  {
+    question: "Na čo sa dá poukaz využiť?",
+    answer:
+      "Na služby v ponuke diara manicure., napríklad manikúru, gél lak alebo gélové nechty podľa aktuálneho cenníka.",
+  },
+  {
+    question: "Je poukaz vhodný ako darček na poslednú chvíľu?",
+    answer:
+      "Áno. Keďže príde emailom, je praktický aj vtedy, keď potrebujete darček rýchlo.",
+  },
+  {
+    question: "Kde sa salón nachádza?",
+    answer:
+      "Na adrese Hospodárska 53, 917 01 Trnava. Pri salóne je parkovanie zdarma.",
+  },
+]
+
 export default async function GiftCardPage() {
   const t = translations[defaultLanguage]
   const promo = isGiftCardPromoActive()
@@ -79,64 +98,11 @@ export default async function GiftCardPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Je poukaz vhodný ako darček pre manželku alebo priateľku?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Áno, darčekový poukaz na nechty je vhodný ako darček pre manželku, priateľku, mamu, sestru alebo kolegyňu, ktorá býva v Trnave alebo sa vie do salónu v Trnave dostať.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Je to kozmetický poukaz v Trnave?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Áno, je to lokálny kozmetický poukaz do salónu krásy v Trnave, ktorý sa dá využiť na nechty, manikúru, gél lak alebo gélové nechty podľa aktuálnej ponuky.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Je poukaz vhodný ako narodeninový alebo meninový darček pre ženu?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Áno, poukaz je vhodný ako narodeninový darček, darček na meniny alebo darček na poslednú chvíľu pre ženu z Trnavy a okolia.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Ako funguje darčekový poukaz na manikúru?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Poukaz kúpite online cez Bookio, zaplatíte kartou a príde na email. Obdarovaná osoba ho potom využije pri návšteve štúdia diara manicure. v Trnave.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Dá sa poukaz použiť aj ako poukaz na nechty v Trnave?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Áno, poukaz na nechty v Trnave je možné využiť na služby v ponuke štúdia, napríklad manikúru, gél lak alebo gélové nechty podľa aktuálnej dostupnosti služieb.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Akú hodnotu poukazu vybrať?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Ak si nie ste istý, hodnota 50 € je jednoduchá stredná voľba. V Bookio sú dostupné aj hodnoty 40 € a 100 €.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Príde darčekový poukaz emailom?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Áno, po online kúpe príde darčekový poukaz emailom. Pri objednávke môžete pridať aj osobné venovanie.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
   }
 
   return (
@@ -472,23 +438,7 @@ export default async function GiftCardPage() {
               </h2>
 
               <div className="mt-8 space-y-4">
-                {[
-                  {
-                    question: "Na čo sa dá poukaz využiť?",
-                    answer:
-                      "Na služby v ponuke diara manicure., napríklad manikúru, gél lak alebo gélové nechty podľa aktuálneho cenníka.",
-                  },
-                  {
-                    question: "Je poukaz vhodný ako darček na poslednú chvíľu?",
-                    answer:
-                      "Áno. Keďže príde emailom, je praktický aj vtedy, keď potrebujete darček rýchlo.",
-                  },
-                  {
-                    question: "Kde sa salón nachádza?",
-                    answer:
-                      "Na adrese Hospodárska 53, 917 01 Trnava. Pri salóne je parkovanie zdarma.",
-                  },
-                ].map((item) => (
+                {faqs.map((item) => (
                   <div
                     key={item.question}
                     className="rounded-xl border border-primary/10 bg-white/55 p-6 dark:bg-card"
