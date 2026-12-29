@@ -1,12 +1,11 @@
 import { blogPostUrl, blogPosts } from "@/lib/blog-posts"
 import { galleryImages } from "@/lib/gallery"
-import { fullAddress, siteConfig } from "@/lib/site-config"
+import { fullAddress, openHours, siteConfig } from "@/lib/site-config"
 
 export const dynamic = "force-static"
 
 // Built from the same data as the pages, so hours, posts and photo count cannot go stale.
 const { baseUrl, bookingUrl } = siteConfig
-const hours = `Po–Ne ${siteConfig.opens.replace(/^0/, "")}–${siteConfig.closes}`
 
 const llmsTxt = `# ${siteConfig.name}
 
@@ -15,7 +14,7 @@ const llmsTxt = `# ${siteConfig.name}
 Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechtov s láskou a profesionalitou. Dodržiavame prísne hygienické normy a pracujeme precízne. Parkovanie zdarma priamo pred vchodom. U nás môžete platiť aj kartou.
 
 - Jazyk webu: Slovenčina (sk)
-- Otváracie hodiny: ${hours}
+- Otváracie hodiny: Po – Pia ${openHours}, cez víkend zatvorené
 - Rezervačný systém: Bookio (${bookingUrl})
 - Telefón: ${siteConfig.phone}
 - Facebook Messenger: ${siteConfig.messengerUrl}

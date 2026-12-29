@@ -141,7 +141,7 @@ const sk = {
     addressLabel: "Adresa",
     phoneLabel: "Telefón",
     hoursLabel: "Otváracie hodiny",
-    hoursDays: "Po – Ne",
+    hoursDays: "Po – Pia",
     bookingCta: "Pozrieť voľné termíny",
   },
   footer: {
@@ -319,7 +319,7 @@ const en: TranslationMessages = {
     addressLabel: "Address",
     phoneLabel: "Phone",
     hoursLabel: "Opening hours",
-    hoursDays: "Mon – Sun",
+    hoursDays: "Mon – Fri",
     bookingCta: "See available appointments",
   },
   footer: {
@@ -495,7 +495,7 @@ const uk: TranslationMessages = {
     addressLabel: "Адреса",
     phoneLabel: "Телефон",
     hoursLabel: "Години роботи",
-    hoursDays: "Пн – Нд",
+    hoursDays: "Пн – Пт",
     bookingCta: "Переглянути вільні терміни",
   },
   footer: {
@@ -671,7 +671,7 @@ const sr: TranslationMessages = {
     addressLabel: "Adresa",
     phoneLabel: "Telefon",
     hoursLabel: "Radno vreme",
-    hoursDays: "Pon – Ned",
+    hoursDays: "Pon – Pet",
     bookingCta: "Pogledajte slobodne termine",
   },
   footer: {

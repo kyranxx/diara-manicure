@@ -1,4 +1,4 @@
-import { fullAddress, siteConfig } from "@/lib/site-config"
+import { fullAddress, openHours, siteConfig } from "@/lib/site-config"
 import { blogAuthor, blogPostUrl, blogPosts, formatBlogDate, type BlogPost } from "@/lib/blog-posts"
 
 const homeMarkdown = `# diara manicure.
@@ -18,7 +18,7 @@ diara manicure. ponúka gélové nechty, manikúru a darčekové poukazy v Trnav
 ## Kontakt
 
 - Adresa: ${fullAddress}
-- Otváracie hodiny: Po – Ne ${siteConfig.opens.replace(/^0/, "")} – ${siteConfig.closes}
+- Otváracie hodiny: Po – Pia ${openHours}, cez víkend zatvorené
 - Facebook: ${siteConfig.facebookUrl}
 - Instagram: ${siteConfig.instagramUrl}
 

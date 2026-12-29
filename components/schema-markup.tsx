@@ -46,7 +46,7 @@ const SchemaMarkup = () => {
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "dayOfWeek": siteConfig.openDays,
         "opens": siteConfig.opens,
         "closes": siteConfig.closes
       }

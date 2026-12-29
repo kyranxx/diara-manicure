@@ -1,5 +1,5 @@
 import { Clock, MapPin, Phone } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import { openHours } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
 import Map from "@/components/ui/custom-map"
 import type { TranslationMessages } from "@/lib/i18n"
@@ -51,7 +51,7 @@ export function Contact({ bookingUrl, t }: ContactProps) {
                                     <div>
                                         <h3 className="text-xl font-medium mb-1 text-black dark:text-white">{t.contact.hoursLabel}</h3>
                                         <p className="text-muted-foreground text-lg">
-                                            {t.contact.hoursDays} {siteConfig.opens.replace(/^0/, "")} – {siteConfig.closes}
+                                            {t.contact.hoursDays} {openHours}
                                         </p>
                                     </div>
                                 </div>

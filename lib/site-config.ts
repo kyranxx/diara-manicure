@@ -16,9 +16,10 @@ export const siteConfig = {
   // Google Maps rating, copied by hand from the Maps profile (the API token expired). Last checked 2026-12-10.
   googleRating: { ratingValue: 5, reviewCount: 82 },
   quickbookUrl: "https://quickbook.sk/nechty/diara-manicure",
-  // Opening hours, every day. Change here when the salon changes them.
+  // Opening hours, closed on weekends. The day names shown on the page are in lib/i18n.ts (hoursDays).
+  openDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   opens: "08:00",
-  closes: "22:00",
+  closes: "20:00",
   ownerName: "Andrea Hečková",
   addressLine1: "Hospodárska 53",
   postalCode: "917 01",
@@ -29,6 +30,9 @@ export const siteConfig = {
   mcpServerVersion: "1.0.0",
   mcpProtocolVersion: "2025-06-18",
 } as const
+
+/** Opening hours as shown to people: "8:00 – 20:00". */
+export const openHours = `${siteConfig.opens.replace(/^0/, "")} – ${siteConfig.closes}`
 
 // The salon as other pages' structured data refers to it. The full record is in components/schema-markup.tsx.
 export const salonSchema = {
