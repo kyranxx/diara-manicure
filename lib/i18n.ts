@@ -38,7 +38,7 @@ const sk = {
     titleBrand: "",
     subtitleMain: "Nechtové štúdio na Hospodárskej 53 v Trnave. Prirodzený vzhľad, francúzska manikúra aj jemné zdobenie. Termín si vyberiete online.",
     subtitleHighlight: "Slovenský nechtový salón.",
-    newClientsBadge: "Prijímame nové klientky",
+    newClientsBadge: "Prijímame nových klientov",
     bookingCta: "Pozrieť voľné termíny",
     cardPayment: "💳 U nás môžete platiť aj kartou",
     softReservation: "Nezáväzná rezervácia",
@@ -67,7 +67,7 @@ const sk = {
     unavailable: "Žiadne služby nie sú momentálne dostupné.",
   },
   gallery: {
-    heading: "Nechty našich klientiek",
+    heading: "Nechty z nášho štúdia",
     description: "",
     categories: {
       french: "Francúzska manikúra",
@@ -81,7 +81,7 @@ const sk = {
   },
   reviews: {
     eyebrow: "Google Maps recenzie",
-    heading: "Čo hovoria klientky",
+    heading: "Čo o nás hovoria",
     description:
       "Výber zo skutočných recenzií, ktoré sme overili na Google Maps.",
     googleCta: "Pozrieť recenzie na Google Maps",
@@ -102,7 +102,7 @@ const sk = {
     paragraph1Start:
       "Vítame vás v našom nechtovom štúdiu v Trnave, kde sa staráme o krásu a zdravie vašich nechtov s láskou a profesionalitou. Ako zakladateľka",
     paragraph1End:
-      "som si splnila sen o vytvorení miesta, kde sa každá klientka bude cítiť výnimočne.",
+      "som si splnila sen o vytvorení miesta, kde sa každý bude cítiť výnimočne.",
     paragraph2:
       "Používame len tie najkvalitnejšie materiály a neustále sa vzdelávame v nových trendoch, aby sme vám priniesli tú najlepšiu starostlivosť a najkrajšie nechty v Trnave.",
     founderLabel: "Zakladateľka",
@@ -424,7 +424,7 @@ const uk: TranslationMessages = {
     titleBrand: "",
     subtitleMain: "Природний вигляд, французький манікюр і ніжний декор. Перегляньте фото наших робіт і запишіться онлайн.",
     subtitleHighlight: "Словацький нігтьовий салон.",
-    newClientsBadge: "Приймаємо нових клієнток",
+    newClientsBadge: "Приймаємо нових клієнтів",
     bookingCta: "Переглянути вільні терміни",
     cardPayment: "💳 Можлива оплата карткою",
     softReservation: "Бронювання без зобов'язань",
@@ -453,7 +453,7 @@ const uk: TranslationMessages = {
     unavailable: "Наразі послуги недоступні.",
   },
   gallery: {
-    heading: "Нігті наших клієнток",
+    heading: "Нігті з нашої студії",
     description: "",
     categories: {
       french: "Французький манікюр",
@@ -467,7 +467,7 @@ const uk: TranslationMessages = {
   },
   reviews: {
     eyebrow: "Відгуки Google Maps",
-    heading: "Що кажуть клієнтки",
+    heading: "Що про нас кажуть",
     description:
       "Добірка справжніх відгуків, перевірених у Google Maps.",
     googleCta: "Переглянути відгуки на Google Maps",
@@ -488,7 +488,7 @@ const uk: TranslationMessages = {
     paragraph1Start:
       "Ласкаво просимо до нашого салону, де ми з любов'ю та професійністю дбаємо про красу і здоров'я ваших нігтів. Як засновниця",
     paragraph1End:
-      "я здійснила мрію створити місце, де кожна клієнтка почуватиметься особливою.",
+      "я здійснила мрію створити місце, де кожен почуватиметься особливим.",
     paragraph2:
       "Ми використовуємо лише якісні матеріали та постійно вивчаємо нові тренди, щоб дати вам найкращий догляд і найкрасивіші нігті у Трнаві.",
     founderLabel: "Засновниця",
@@ -616,7 +616,7 @@ const sr: TranslationMessages = {
     titleBrand: "",
     subtitleMain: "Prirodan izgled, francuski manikir i nežni ukrasi. Pogledajte fotografije naših radova i zakažite online.",
     subtitleHighlight: "Slovački salon za nokte.",
-    newClientsBadge: "Primamo nove klijentkinje",
+    newClientsBadge: "Primamo nove klijente",
     bookingCta: "Pogledajte slobodne termine",
     cardPayment: "💳 Moguće plaćanje karticom",
     softReservation: "Neobavezujuća rezervacija",
@@ -645,7 +645,7 @@ const sr: TranslationMessages = {
     unavailable: "Trenutno nema dostupnih usluga.",
   },
   gallery: {
-    heading: "Nokti naših klijentkinja",
+    heading: "Nokti iz našeg studija",
     description: "",
     categories: {
       french: "Francuski manikir",
@@ -659,7 +659,7 @@ const sr: TranslationMessages = {
   },
   reviews: {
     eyebrow: "Google Maps recenzije",
-    heading: "Šta kažu klijentkinje",
+    heading: "Šta kažu o nama",
     description:
       "Izbor stvarnih recenzija proverenih na Google Maps.",
     googleCta: "Pogledajte recenzije na Google Maps",
@@ -680,7 +680,7 @@ const sr: TranslationMessages = {
     paragraph1Start:
       "Dobro došli u naš salon, gde se s ljubavlju i profesionalnošću brinemo o lepoti i zdravlju vaših noktiju. Kao osnivačica",
     paragraph1End:
-      "ispunila sam san da napravim mesto u kojem se svaka klijentkinja oseća posebno.",
+      "ispunila sam san da napravim mesto u kojem se svako oseća posebno.",
     paragraph2:
       "Koristimo samo najkvalitetnije materijale i stalno učimo nove trendove kako bismo vam pružili najbolju negu i najlepše nokte u Trnavi.",
     founderLabel: "Osnivačica",

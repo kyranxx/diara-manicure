@@ -34,7 +34,7 @@ ${services.map(priceLine).join("\n")}
 - [Gélové nechty Trnava](${baseUrl}/sluzby/gelove-nechty-trnava): Sprievodca gélovou modeláciou vrátane jemných gélových nechtov, priebehom návštevy a starostlivosťou po návšteve.
 - [Gél lak Trnava](${baseUrl}/sluzby/gel-lak-trnava): Informácie pre klientky, ktoré chcú prirodzenejší výsledok bez predlžovania.
 - [Manikúra Trnava](${baseUrl}/sluzby/manikura-trnava): Suchá manikúra, úprava prirodzených nechtov a nechtového okolia.
-- [Pánska manikúra Trnava](${baseUrl}/sluzby/panska-manikura-trnava): Robíme aj mužov. Nie je to samostatná služba, muži si v Bookio objednajú bežnú Detailnú suchú manikúru bez lakovania, približne 30 minút.
+- [Pánska manikúra Trnava](${baseUrl}/sluzby/panska-manikura-trnava): Manikúra pre mužov z Trnavy a okolia. Nie je to samostatná služba, muži si v Bookio objednajú bežnú Detailnú suchú manikúru bez lakovania, približne 30 minút.
 
 ## Galéria prác
 

@@ -315,7 +315,7 @@ export const servicePages: ServicePage[] = [
     title: "Pánska manikúra v Trnave",
     shortTitle: "Pánska manikúra",
     description:
-      "Pánska manikúra v Trnave: čisté a upravené nechty bez laku, prirodzený vzhľad a termíny aj podvečer po práci.",
+      "Pánska manikúra v Trnave: manikúra pre mužov bez laku, čisté a upravené nechty. Parkovanie zdarma, termíny aj podvečer po práci.",
     image: "/studio-960.webp",
     heroAlt: "Pracovný stôl na manikúru v salóne diara manicure. v Trnave",
     intro:
@@ -340,7 +340,7 @@ export const servicePages: ServicePage[] = [
     reviewMatch: /úprav\S* nechtov|dôkladn\S* manik|absolvovala manikúru/i,
     details: [
       {
-        title: "Upravené nechty bez laku",
+        title: "Manikúra pre mužov bez laku",
         text: "Nechty nelakujeme ani nepredlžujeme. Zostanú prirodzené, len čisté, v peknom tvare a bez prerastenej kožičky.",
       },
       {
@@ -350,6 +350,10 @@ export const servicePages: ServicePage[] = [
       {
         title: "Pred svadbou alebo pohovorom",
         text: "Ruky je vidieť pri zoznámení, pri podpise aj na svadobných fotkách. Príďte pár dní vopred a termín si rezervujte radšej skôr, aby ste si mohli vybrať čas.",
+      },
+      {
+        title: "Pre mužov z Trnavy a okolia",
+        text: `Salón je na Hospodárskej 53 v Trnave a parkovanie priamo pred vchodom je zdarma. Prísť k nám môžete aj z okolia, napríklad z Cífera, Zavara, Serede alebo Hlohovca. Od pondelka do piatka máme otvorené ${openHours}, takže termín stihnete aj po práci.`,
       },
       {
         title: "Prvýkrát na manikúre",

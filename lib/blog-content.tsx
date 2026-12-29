@@ -447,6 +447,13 @@ export const blogContent: Record<string, ReactNode> = {
                 Ak gélové nechty ešte nenosíte, príďte na skúšku približne mesiac pred svadbou. Zistíte, aký tvar a
                 dĺžka vám sedia, a pred svadbou už len prídete na doplnenie.
             </Tip>
+            <p>
+                Ruky vidieť aj ženíchovi. Pre mužov robíme{" "}
+                <Link href="/sluzby/panska-manikura-trnava" className="text-primary hover:underline">
+                    pánsku manikúru bez laku
+                </Link>
+                , trvá približne 30 minút.
+            </p>
 
             <h2>Svadobné nechty: čo si vybrať</h2>
             <p>Nevesty u nás najčastejšie volia nadčasové a jemné dizajny:</p>
