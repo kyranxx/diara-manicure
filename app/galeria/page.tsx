@@ -126,6 +126,13 @@ export default function GalleryLandingPage() {
                 Všetky fotky
               </h2>
               <GallerySeoGrid images={galleryImages} />
+              <div className="mt-10 text-center">
+                <Button asChild className="h-12 rounded-full px-7">
+                  <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">
+                    Pozrieť voľné termíny
+                  </a>
+                </Button>
+              </div>
             </div>
           </section>
         </main>

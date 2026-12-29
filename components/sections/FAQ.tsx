@@ -1,6 +1,7 @@
 import type { TranslationMessages } from "@/lib/i18n"
+import type { Faq } from "@/lib/prices"
 
-export function FAQ({ t }: { t: TranslationMessages }) {
+export function FAQ({ t, items }: { t: TranslationMessages; items: Faq[] }) {
     return (
         <section id="faq" className="py-16 bg-beige dark:bg-[#050403]">
             <div className="container mx-auto px-6">
@@ -12,7 +13,7 @@ export function FAQ({ t }: { t: TranslationMessages }) {
                 </div>
 
                 <div className="max-w-4xl mx-auto space-y-6">
-                    {t.faq.items.map((item) => (
+                    {items.map((item) => (
                         <div key={item.question} className="bg-white/45 dark:bg-card p-8 rounded-[2rem] hover:shadow-lg transition-all duration-300">
                             <h3 className="text-xl font-medium mb-3 text-black dark:text-white">
                                 {item.question}

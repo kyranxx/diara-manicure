@@ -4,19 +4,21 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Calendar, CalendarDays, Clock, Gift, User } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
+import { PriceTable } from "@/components/price-table"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/sections/Footer"
 import { Button } from "@/components/ui/button"
 import { blogContent } from "@/lib/blog-content"
 import { blogAuthor, blogPostUrl, blogPosts, blogUrl, formatBlogDate, getBlogPost } from "@/lib/blog-posts"
 import { defaultLanguage, translations } from "@/lib/i18n"
+import { fillPrices } from "@/lib/prices"
 import { getServicePage } from "@/lib/service-pages"
 import { getServices } from "@/lib/services"
 import { salonSchema, siteConfig } from "@/lib/site-config"
 
 type BlogRouteProps = { params: Promise<{ slug: string }> }
 
-// The price article shows the live Bookio price list.
+// The price article shows the live price list.
 export const revalidate = 3600
 export const dynamicParams = false
 
@@ -30,14 +32,16 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
 
     const url = blogPostUrl(post.slug)
     const title = `${post.seoTitle} | diara manicure.`
+    const description =
+        (post.priceDescription && fillPrices(post.priceDescription, await getServices())) || post.description
 
     return {
         title: { absolute: title },
-        description: post.description,
+        description,
         alternates: { canonical: url },
         openGraph: {
             title,
-            description: post.description,
+            description,
             url,
             type: "article",
             locale: "sk_SK",
@@ -49,7 +53,7 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
         twitter: {
             card: "summary_large_image",
             title,
-            description: post.description,
+            description,
             images: [post.image],
         },
     }
@@ -61,6 +65,7 @@ export default async function BlogArticlePage({ params }: BlogRouteProps) {
 
     const url = blogPostUrl(post.slug)
     const prices = post.showPrices ? await getServices() : []
+    const keyPoints = post.keyPoints.flatMap((point) => fillPrices(point, prices) ?? [])
     const services = post.services.map(getServicePage).filter((page) => page !== null)
     const otherPosts = blogPosts.filter((other) => other.slug !== post.slug).slice(0, 4)
 
@@ -139,37 +144,30 @@ export default async function BlogArticlePage({ params }: BlogRouteProps) {
                                 <section className="rounded-2xl border border-primary/10 p-6 md:p-8">
                                     <h2 className="mb-4 text-lg font-medium">V skratke</h2>
                                     <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-                                        {post.keyPoints.map((point) => (
+                                        {keyPoints.map((point) => (
                                             <li key={point}>{point}</li>
                                         ))}
                                     </ul>
                                 </section>
+                                {prices.length > 0 && (
+                                    <section className="mt-8 rounded-2xl bg-beige p-6 dark:bg-card md:p-8">
+                                        <h2 className="text-2xl font-light tracking-tight">
+                                            Cenník gélových nechtov, gél laku a manikúry v Trnave
+                                        </h2>
+                                        <PriceTable items={prices} />
+                                    </section>
+                                )}
+                                <Button asChild className="mt-8 h-14 rounded-full px-8">
+                                    <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">
+                                        <CalendarDays className="size-4" />
+                                        Pozrieť voľné termíny
+                                    </a>
+                                </Button>
                             </header>
 
                             <div className="text-muted-foreground [&_h2]:mb-6 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-light [&_h2]:text-foreground [&_h3]:mb-4 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-foreground [&_li]:leading-relaxed [&_p]:mb-6 [&_p]:leading-relaxed [&_strong]:font-semibold [&_ul]:mb-8 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-6">
                                 {blogContent[post.slug]}
                             </div>
-
-                            {prices.length > 0 && (
-                                <section className="my-12 rounded-2xl bg-beige p-6 dark:bg-card md:p-8">
-                                    <h2 className="text-2xl font-light tracking-tight">Aktuálny cenník – diara manicure. Trnava</h2>
-                                    <ul className="mt-6 divide-y divide-primary/10">
-                                        {prices.map((item) => (
-                                            <li key={item.title} className="flex gap-6 py-4">
-                                                <div className="flex-1">
-                                                    <h3 className="font-medium">{item.title}</h3>
-                                                    {item.description && (
-                                                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                                                            {item.description}
-                                                        </p>
-                                                    )}
-                                                </div>
-                                                <span className="shrink-0 font-medium">{item.price}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </section>
-                            )}
 
                             <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                                 <Button asChild className="h-14 rounded-full px-8">

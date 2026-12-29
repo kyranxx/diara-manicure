@@ -28,6 +28,12 @@ assert.doesNotMatch(
 )
 
 assert.match(
+  read("app/api/markdown/route.ts"),
+  /searchParams\.get\("path"\) \?\? url\.pathname/,
+  "AI tools must get the text version of the page they asked for, not of the homepage",
+)
+
+assert.match(
   siteRuntime,
   /setBannerOpen\(false\)/,
   "cookie banner should close after consent is stored",

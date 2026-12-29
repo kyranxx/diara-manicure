@@ -15,6 +15,7 @@ import { Services } from "@/components/sections/Services"
 import { GoogleReviewsMarquee } from "@/components/sections/Testimonials"
 import { defaultLanguage, getLanguageMeta, languages, translations, type Language } from "@/lib/i18n"
 import type { ReviewsData } from "@/lib/bookio-reviews"
+import { fillFaqPrices } from "@/lib/prices"
 import type { ServiceData } from "@/lib/services"
 import { siteConfig } from "@/lib/site-config"
 
@@ -29,7 +30,7 @@ const seoByLanguage: Record<Language, { title: string; description: string; ogLo
   sk: {
     title: "Nechty Trnava – jemné gélové nechty a manikúra | diara manicure.",
     description:
-      "Jemné gélové nechty v Trnave: prirodzený vzhľad, francúzska aj zdobenie. Fotky na inšpiráciu, 5,0 ★ na Google aj Bookio, voľné termíny online.",
+      "Nechtové štúdio v Trnave: jemné gélové nechty, gél lak a manikúra. Fotky a ceny, 5,0 ★ na Google aj Bookio, voľné termíny online.",
     ogLocale: "sk_SK",
   },
   en: {
@@ -61,6 +62,7 @@ export function HomePage({ language, services, reviewsData, showGiftCardPromo }:
   const meta = getLanguageMeta(language)
   const seo = seoByLanguage[language]
   const path = languagePath(language)
+  const faqs = fillFaqPrices(t.faq.items, services)
   const canonicalUrl = `${siteConfig.baseUrl}${path}`
   // Bookio has sk, en and uk; Serbian visitors get English.
   const bookingUrl = siteConfig.bookingUrl.replace("lang=sk", `lang=${language === "sr" ? "en" : language}`)
@@ -110,14 +112,14 @@ export function HomePage({ language, services, reviewsData, showGiftCardPromo }:
           <GalleryShell t={t} />
           <GoogleReviewsMarquee t={t} reviewsData={reviewsData} />
           <About t={t} />
-          <FAQ t={t} />
+          <FAQ t={t} items={faqs} />
           <GiftCards t={t} />
           <Contact bookingUrl={bookingUrl} t={t} />
         </main>
 
         <Footer t={t} />
       </div>
-      <SchemaMarkup />
+      <SchemaMarkup faqs={faqs} />
       <WebMcpScript />
       <AnalyticsRuntime />
       <CookieConsentMarkup t={t.cookie} />

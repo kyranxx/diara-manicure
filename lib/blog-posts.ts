@@ -9,11 +9,14 @@ export type BlogPost = {
   seoTitle: string
   shortTitle: string
   description: string
+  /** Search description with live prices ({price:text}); `description` is used when a price is missing. */
+  priceDescription?: string
   published: string
   modified: string
   image: string
   imageAlt: string
   readMinutes: number
+  /** May contain `{price:text}`, see lib/prices.ts. */
   keyPoints: string[]
   services: string[]
   showPrices?: boolean
@@ -44,21 +47,23 @@ const posts: BlogPost[] = [
   },
   {
     slug: "kolko-stoja-gelove-nechty-trnava",
-    title: "Koľko stoja gélové nechty v Trnave? Aktuálne ceny a čo v nich je",
-    seoTitle: "Koľko stoja gélové nechty v Trnave?",
+    title: "Koľko stoja gélové nechty v Trnave? Cenník a čo je v cene",
+    seoTitle: "Gélové nechty v Trnave: cena a cenník",
     shortTitle: "Koľko stoja gélové nechty v Trnave?",
     description:
       "Aktuálne ceny gélových nechtov, gél laku a manikúry v Trnave. Čo je v cene, kedy sa platí príplatok a ako vybrať správnu službu.",
+    priceDescription:
+      "Cenník nechtov v Trnave: nové gélové nechty {price:nechtov - nové}, doplnenie {price:nechtov - doplnenie}, gél lak {price:gélová báza}, manikúra {price:suchá manikúra}. Čo je v cene a kedy sa platí príplatok.",
     published: "2026-11-07",
-    modified: "2026-11-07",
+    modified: "2026-12-29",
     image: galleryImageSrc("109"),
     imageAlt: "Nude francúzska manikúra s bielymi špičkami a čiernym zdobením",
     readMinutes: 4,
     keyPoints: [
-      "Ceny v článku sa načítavajú priamo z rezervačného systému, takže sú vždy aktuálne.",
+      "Nové gélové nechty u nás v Trnave stoja {price:nechtov - nové}, doplnenie {price:nechtov - doplnenie}.",
+      "Gélová báza s gél lakom stojí {price:gélová báza}, spevnenie prirodzených nechtov gélom {price:spevnenie prirodzených}, suchá manikúra {price:suchá manikúra}.",
       "V cene každej gélovej služby je detailná manikúra, farba, francúzska manikúra aj jemné zdobenie.",
-      "Príplatok sa platí len za extra dizajn alebo extrémne dlhé nechty.",
-      "Doplnenie je lacnejšie ako nové nechty, preto sa oplatí chodiť približne každé 3 týždne.",
+      "Za extra dizajn je príplatok {price:extra dizajn}, za extrémne dlhé nechty {price:extrémne dlhé}.",
     ],
     services: ["gelove-nechty-trnava", "gel-lak-trnava", "manikura-trnava"],
     showPrices: true,
@@ -105,18 +110,18 @@ const posts: BlogPost[] = [
   },
   {
     slug: "nechty-na-svadbu-a-ples",
-    title: "Nechty na svadbu a ples: kedy sa objednať a čo si vybrať",
-    seoTitle: "Nechty na svadbu a ples",
+    title: "Nechty na svadbu a ples v Trnave: kedy sa objednať a čo si vybrať",
+    seoTitle: "Nechty na svadbu a ples v Trnave",
     shortTitle: "Nechty na svadbu a ples",
     description:
-      "Kedy sa objednať na nechty pred svadbou alebo plesom, aké tvary a farby vydržia celý večer a ako sa pripraviť na návštevu.",
+      "Nechty na svadbu a ples v Trnave: kedy sa objednať, aké tvary a farby sa hodia a ako sa pripraviť na návštevu. Fotky našich prác.",
     published: "2026-11-07",
-    modified: "2026-11-07",
+    modified: "2026-12-29",
     image: galleryImageSrc("104"),
     imageAlt: "Ružové ombré gélové nechty s jemnými trblietkami",
     readMinutes: 5,
     keyPoints: [
-      "Na nechty sa objednajte 1 až 3 dni pred svadbou alebo plesom.",
+      "Na nechty sa objednajte 1 až 3 dni pred svadbou alebo plesom. Na sobotu sú ideálne štvrtok a piatok.",
       "Termín v sezóne plesov rezervujte niekoľko týždňov vopred.",
       "Pre nevestu sa najčastejšie hodí francúzska manikúra, mliečna ružová alebo jemné ombré.",
       "Ak nechty nosíte prvýkrát, zvoľte stredne dlhý tvar, na ktorý si rýchlo zvyknete.",
@@ -151,14 +156,14 @@ const posts: BlogPost[] = [
     description:
       "Porovnanie gél laku a gélovej modelácie. Výdrž, čas, pevnosť a pre koho sa ktorá služba hodí. Poradíme v salóne diara manicure. v Trnave.",
     published: "2026-01-05",
-    modified: "2026-11-07",
+    modified: "2026-12-29",
     image: galleryImageSrc("108"),
     imageAlt: "Mliečne ružové mandľové gélové nechty",
     readMinutes: 8,
     keyPoints: [
       "Gél lak je na prirodzené kratšie nechty, vydrží 2 až 3 týždne a nepredlžuje.",
       "Gélová modelácia predĺži a spevní nechty a vydrží 3 až 4 týždne.",
-      "Gél lak trvá kratšie, modelácia približne 1,5 až 2 hodiny.",
+      "Gél lak trvá približne hodinu a pol, nové gélové nechty 2 hodiny a 20 minút.",
       "Pri prvej návšteve vám poradíme podľa stavu vašich nechtov.",
     ],
     services: ["gel-lak-trnava", "gelove-nechty-trnava"],

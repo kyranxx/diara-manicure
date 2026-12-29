@@ -4,13 +4,15 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarDays, Check, Gift, ShoppingBasket } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
+import { PriceTable } from "@/components/price-table"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/sections/Footer"
 import { Button } from "@/components/ui/button"
 import { GiftCardTrackedLink } from "@/components/gift-card-tracked-link"
 import { getReviewsData } from "@/lib/bookio-reviews"
 import { defaultLanguage, translations } from "@/lib/i18n"
-import { fillFaqPrices, getServicePage, servicePageUrl, servicePages } from "@/lib/service-pages"
+import { fillFaqPrices, fillPrices } from "@/lib/prices"
+import { getServicePage, servicePageUrl, servicePages } from "@/lib/service-pages"
 import { getServices } from "@/lib/services"
 import { salonSchema, siteConfig } from "@/lib/site-config"
 
@@ -37,16 +39,17 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
   }
 
   const url = servicePageUrl(page.slug)
+  const description = fillPrices(page.priceDescription, await getServices()) ?? page.description
 
   return {
     title: `${page.title} | diara manicure.`,
-    description: page.description,
+    description,
     alternates: {
       canonical: url,
     },
     openGraph: {
       title: `${page.title} | diara manicure.`,
-      description: page.description,
+      description,
       url,
       type: "website",
       locale: "sk_SK",
@@ -62,7 +65,7 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
     twitter: {
       card: "summary_large_image",
       title: `${page.title} | diara manicure.`,
-      description: page.description,
+      description,
       images: [page.image],
     },
   }
@@ -81,6 +84,10 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
   const [priceList, { reviews }] = await Promise.all([getServices(), getReviewsData()])
   const prices = priceList.filter((item) => page.priceMatch.test(item.title))
   const faqs = fillFaqPrices(page.faqs, priceList)
+  const details = (page.details ?? []).flatMap(({ title, text }) => {
+    const filled = fillPrices(text, priceList)
+    return filled === null ? [] : [{ title, text: filled }]
+  })
   const matchingReviews = reviews.filter((review) => page.reviewMatch.test(review.text))
   const serviceReviews = (matchingReviews.length ? matchingReviews : reviews).slice(0, 4)
   const faqSchema = {
@@ -105,12 +112,14 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
       "@type": "City",
       name: "Trnava",
     },
-    offers: {
+    offers: prices.map((item) => ({
       "@type": "Offer",
-      url: siteConfig.bookingUrl,
+      name: item.title,
+      price: item.price.replace(/[^\d.,]/g, "").replace(",", "."),
       priceCurrency: "EUR",
+      url: siteConfig.bookingUrl,
       availability: "https://schema.org/InStock",
-    },
+    })),
   }
 
   const breadcrumbSchema = {
@@ -162,12 +171,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
                 </h1>
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{page.intro}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button asChild className="h-12 rounded-full px-7">
-                    <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">
-                      <CalendarDays className="size-4" />
-                      Pozrieť voľné termíny
-                    </a>
-                  </Button>
+                  <BookingButton />
                   <Button asChild variant="outline" className="h-12 rounded-full px-7">
                     <Link href="/#cennik">Pozrieť aktuálny cenník</Link>
                   </Button>
@@ -201,19 +205,21 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
                 <h2 className="text-3xl font-light tracking-tight text-black dark:text-white">
                   Cenník – {page.shortTitle.toLowerCase()} v Trnave
                 </h2>
-                <ul className="mt-6 divide-y divide-primary/10">
-                  {prices.map((item) => (
-                    <li key={item.title} className="flex gap-6 py-4">
-                      <div className="flex-1">
-                        <h3 className="font-medium text-black dark:text-white">{item.title}</h3>
-                        {item.description && (
-                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-                        )}
-                      </div>
-                      <span className="shrink-0 font-medium text-black dark:text-white">{item.price}</span>
-                    </li>
-                  ))}
-                </ul>
+                <PriceTable items={prices} />
+                <BookingButton className="mt-8" />
+              </div>
+            </section>
+          )}
+
+          {details.length > 0 && (
+            <section className="px-6 pt-14">
+              <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-8 md:grid-cols-2">
+                {details.map((detail) => (
+                  <div key={detail.title}>
+                    <h2 className="text-2xl font-light tracking-tight text-black dark:text-white">{detail.title}</h2>
+                    <p className="mt-3 leading-relaxed text-muted-foreground">{detail.text}</p>
+                  </div>
+                ))}
               </div>
             </section>
           )}
@@ -249,6 +255,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
                   </div>
                 ))}
               </div>
+              <BookingButton className="mt-10" />
             </div>
           </section>
 
@@ -304,6 +311,17 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
         <Footer t={t} />
       </div>
     </>
+  )
+}
+
+function BookingButton({ className = "" }: { className?: string }) {
+  return (
+    <Button asChild className={`h-12 rounded-full px-7 ${className}`}>
+      <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">
+        <CalendarDays className="size-4" />
+        Pozrieť voľné termíny
+      </a>
+    </Button>
   )
 }
 

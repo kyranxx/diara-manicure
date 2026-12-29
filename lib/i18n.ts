@@ -1,3 +1,5 @@
+import { openHours } from "@/lib/site-config"
+
 export const languages = [
   { code: "sk", label: "Slovenčina", shortLabel: "SK", flag: "sk", htmlLang: "sk" },
   { code: "en", label: "English", shortLabel: "EN", flag: "gb", htmlLang: "en" },
@@ -34,7 +36,7 @@ const sk = {
     logoAlt: "Logo diara manicure.",
     titlePrefix: "Jemné gélové nechty a manikúra v Trnave",
     titleBrand: "",
-    subtitleMain: "Prirodzený vzhľad, francúzska manikúra aj jemné zdobenie. Inšpirujte sa fotkami našich prác a vyberte si termín online.",
+    subtitleMain: "Nechtové štúdio na Hospodárskej 53 v Trnave. Prirodzený vzhľad, francúzska manikúra aj jemné zdobenie. Termín si vyberiete online.",
     subtitleHighlight: "Slovenský nechtový salón.",
     newClientsBadge: "Prijímame nové klientky",
     bookingCta: "Pozrieť voľné termíny",
@@ -98,7 +100,7 @@ const sk = {
     heading: "O nás",
     subheading: "Andrea Hečková & diara manicure.",
     paragraph1Start:
-      "Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechtov s láskou a profesionalitou. Ako zakladateľka",
+      "Vítame vás v našom nechtovom štúdiu v Trnave, kde sa staráme o krásu a zdravie vašich nechtov s láskou a profesionalitou. Ako zakladateľka",
     paragraph1End:
       "som si splnila sen o vytvorení miesta, kde sa každá klientka bude cítiť výnimočne.",
     paragraph2:
@@ -112,7 +114,17 @@ const sk = {
       {
         question: "Kde nájdem vaše nechtové štúdio v Trnave?",
         answer:
-          "Náš salón diara manicure. Trnava sa nachádza na Hospodárskej 53. Máme vlastné parkovanie zdarma priamo pred vchodom.",
+          "Nechtové štúdio diara manicure. nájdete v Trnave na Hospodárskej 53. Máme vlastné parkovanie zdarma priamo pred vchodom.",
+      },
+      {
+        question: "Koľko stoja gélové nechty v Trnave?",
+        answer:
+          "Nové gélové nechty u nás stoja {price:nechtov - nové}, doplnenie {price:nechtov - doplnenie}, gélová báza s gél lakom {price:gélová báza} a suchá manikúra {price:suchá manikúra}. Pri gélových službách je detailná manikúra v cene.",
+      },
+      {
+        question: "Kedy máte otvorené?",
+        answer:
+          `Od pondelka do piatka ${openHours}, cez víkend je zatvorené. Na nechty tak môžete prísť aj podvečer po práci.`,
       },
       {
         question: "Musím sa objednať telefonicky?",
@@ -122,7 +134,7 @@ const sk = {
       {
         question: "Robíte aj iné služby ako gélové nechty?",
         answer:
-          "Áno, špecializujeme sa na gélové nechty, ale v ponuke je aj gél lak a klasická manikúra Trnava.",
+          "Áno, špecializujeme sa na gélové nechty, ale v ponuke je aj gél lak, spevnenie prirodzených nechtov a klasická manikúra.",
       },
     ],
   },
@@ -291,6 +303,16 @@ const en: TranslationMessages = {
         question: "Where can I find your nail studio in Trnava?",
         answer:
           "Our diara manicure. Trnava salon is located at Hospodárska 53. We have free private parking directly in front of the entrance.",
+      },
+      {
+        question: "How much do gel nails cost in Trnava?",
+        answer:
+          "A new set of gel nails costs {price:nechtov - nové}, a refill {price:nechtov - doplnenie}, gel polish on a gel base {price:gélová báza} and a dry manicure {price:suchá manikúra}. A detailed manicure is included in every gel service.",
+      },
+      {
+        question: "When are you open?",
+        answer:
+          `Monday to Friday ${openHours}, closed on weekends. You can also come in the early evening after work.`,
       },
       {
         question: "Do I have to book by phone?",
@@ -469,6 +491,16 @@ const uk: TranslationMessages = {
           "Наш салон diara manicure. Trnava знаходиться на Hospodárska 53. У нас є безкоштовне власне паркування прямо перед входом.",
       },
       {
+        question: "Скільки коштують гелеві нігті в Трнаві?",
+        answer:
+          "Нові гелеві нігті коштують {price:nechtov - nové}, корекція {price:nechtov - doplnenie}, гель-лак на гелевій базі {price:gélová báza}, сухий манікюр {price:suchá manikúra}. Детальний манікюр входить у ціну кожної гелевої послуги.",
+      },
+      {
+        question: "Коли ви працюєте?",
+        answer:
+          `З понеділка по п'ятницю ${openHours}, у вихідні зачинено. Можна прийти й надвечір після роботи.`,
+      },
+      {
         question: "Чи потрібно записуватися телефоном?",
         answer:
           "Ні, ми надаємо перевагу онлайн-бронюванню. Натисніть \"Переглянути вільні терміни\" і виберіть зручний час. Запис на нігті займає менше хвилини.",
@@ -643,6 +675,16 @@ const sr: TranslationMessages = {
         question: "Gde se nalazi vaš studio za nokte u Trnavi?",
         answer:
           "Naš salon diara manicure. Trnava nalazi se na adresi Hospodárska 53. Imamo besplatan privatni parking direktno ispred ulaza.",
+      },
+      {
+        question: "Koliko koštaju gel nokti u Trnavi?",
+        answer:
+          "Novi gel nokti koštaju {price:nechtov - nové}, korekcija {price:nechtov - doplnenie}, gel lak na gel bazi {price:gélová báza}, a suvi manikir {price:suchá manikúra}. Detaljan manikir je uključen u cenu svake gel usluge.",
+      },
+      {
+        question: "Kada radite?",
+        answer:
+          `Od ponedeljka do petka ${openHours}, vikendom je zatvoreno. Možete doći i predveče posle posla.`,
       },
       {
         question: "Da li moram da zakažem telefonom?",

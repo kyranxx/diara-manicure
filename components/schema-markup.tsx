@@ -1,9 +1,11 @@
 import { galleryImages } from "@/lib/gallery";
 import { galleryLandingUrl } from "@/lib/gallery-pages";
+import type { Faq } from "@/lib/prices";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/json-ld";
 
-const SchemaMarkup = () => {
+// `faqs` are the questions shown on the page: Google wants the two to match.
+const SchemaMarkup = ({ faqs }: { faqs: Faq[] }) => {
   const galleryImageObjects = galleryImages.map((image) => ({
     "@type": "ImageObject",
     "@id": `${siteConfig.baseUrl}${image.src}#image`,
@@ -26,7 +28,7 @@ const SchemaMarkup = () => {
       "https://www.diaramanicure.sk/logo_spring_day.jpg",
       ...galleryImageObjects.slice(0, 12).map((image) => image.contentUrl)
     ],
-    "description": "Slovenský nechtový salón v Trnave. Gélové nechty, manikúra, gél lak a darčekové poukazy. Prísne hygienické normy, parkovanie zdarma a online rezervácia.",
+    "description": "Slovenské nechtové štúdio v Trnave. Gélové nechty, manikúra, gél lak a darčekové poukazy. Prísne hygienické normy, parkovanie zdarma a online rezervácia.",
     "url": "https://www.diaramanicure.sk",
     "telephone": "+421902163144",
     "address": {
@@ -39,8 +41,8 @@ const SchemaMarkup = () => {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 48.3794,
-      "longitude": 17.5854
+      "latitude": 48.3779,
+      "longitude": 17.5813
     },
     "hasMap": siteConfig.googleReviewsUrl,
     "openingHoursSpecification": [
@@ -176,49 +178,11 @@ const SchemaMarkup = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Kde nájdem nechtové štúdio diara manicure. v Trnave?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "✨ Náš salón diara manicure. nájdete v srdci Trnavy na Hospodárskej 53. Potešíme vás nielen dokonalými nechtami, ale aj bezproblémovým parkovaním ZDARMA priamo pred vchodom."
-        }
-      },
-
-      {
-        "@type": "Question",
-        "name": "Musím sa objednať telefonicky na nechty?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nie, doprajte si maximálne pohodlie s našou bleskovou online rezerváciou. Stačia dva kliky a váš termín na profesionálne gélové nechty je zarezervovaný za menej ako minútu."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Robíte aj iné služby ako gélové nechty?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Áno, sme špecialisti na krásne ruky! Okrem špičkovej modelácie gélových nechtov ponúkame aj obľúbený gél lak a precíznu klasickú manikúru pre prirodzený vzhľad."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Je pri nechtovom štúdiu parkovanie?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Samozrejme! Pre vaše maximálne pohodlie máme vlastné bezplatné parkovacie miesta priamo pred salónom na Hospodárskej ulici v Trnave. Starosti s parkovaním hoďte za hlavu."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Ponúkate aj darčekové poukazy na manikúru v Trnave?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Áno, v diara manicure. ponúkame darčekové poukazy na profesionálnu manikúru a gélové nechty v Trnave. Poukaz môžete objednať online s okamžitým doručením emailom."
-        }
-      }
-    ]
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+    }))
   };
 
   return (

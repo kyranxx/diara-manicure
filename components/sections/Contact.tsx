@@ -51,7 +51,7 @@ export function Contact({ bookingUrl, t }: ContactProps) {
                                     <div>
                                         <h3 className="text-xl font-medium mb-1 text-black dark:text-white">{t.contact.hoursLabel}</h3>
                                         <p className="text-muted-foreground text-lg">
-                                            {t.contact.hoursDays} {openHours}
+                                            {`${t.contact.hoursDays} ${openHours}`}
                                         </p>
                                     </div>
                                 </div>

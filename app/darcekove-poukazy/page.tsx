@@ -19,14 +19,14 @@ const pageUrl = `${siteConfig.baseUrl}/darcekove-poukazy`
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
+  title: "Darčekový poukaz na nechty Trnava | diara manicure.",
   description:
-    "Darčekový poukaz na nechty, gél lak alebo manikúru v Trnave. Kúpite online, zaplatíte kartou a príde hneď emailom. Tip na vianočný darček.",
+    "Darčekový poukaz na nechty, gél lak alebo manikúru v Trnave. Kúpite online, zaplatíte kartou a príde hneď emailom. Hodnoty 40, 50 a 100 €.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
+    title: "Darčekový poukaz na nechty Trnava | diara manicure.",
     description:
       "Darčekový poukaz na nechty, manikúru, gél lak alebo gélové nechty v Trnave.",
     url: pageUrl,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Poukaz na nechty Trnava | Darčekový poukaz na Vianoce",
+    title: "Darčekový poukaz na nechty Trnava | diara manicure.",
     description:
       "Darčekový poukaz na nechty, manikúru, gél lak alebo gélové nechty v Trnave.",
     images: [giftCardImagePath],

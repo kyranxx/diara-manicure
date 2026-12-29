@@ -1,13 +1,16 @@
 import { getDiscoveryLinkHeader } from "@/lib/discovery-links"
 import { getMarkdownForPath, getMarkdownTokenEstimate } from "@/lib/markdown-content"
+import { fillPrices } from "@/lib/prices"
+import { getServices } from "@/lib/services"
 import { siteConfig } from "@/lib/site-config"
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-  const pathname = searchParams.get("path") ?? "/"
-  const markdown = getMarkdownForPath(pathname)
+  // After the rewrite in proxy.ts, request.url is still the address the visitor asked for, without ?path=.
+  const url = new URL(request.url)
+  const pathname = url.searchParams.get("path") ?? url.pathname
+  const template = getMarkdownForPath(pathname)
 
-  if (!markdown) {
+  if (!template) {
     return new Response("Markdown version not available for this path.", {
       status: 404,
       headers: {
@@ -15,6 +18,13 @@ export async function GET(request: Request) {
       },
     })
   }
+
+  // Lines with a price that is no longer in the price list are left out.
+  const priceList = template.includes("{price:") ? await getServices() : []
+  const markdown = template
+    .split("\n")
+    .flatMap((line) => fillPrices(line, priceList) ?? [])
+    .join("\n")
 
   return new Response(markdown, {
     headers: {

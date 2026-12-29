@@ -124,7 +124,7 @@ for (const article of articles) {
 const giftCard = readBuiltFile(".next/server/app/darcekove-poukazy.html")
 expectCanonical(giftCard, `${baseUrl}/darcekove-poukazy`, "gift card canonical")
 expectOgUrl(giftCard, `${baseUrl}/darcekove-poukazy`, "gift card og:url")
-expectIncludes(giftCard, '<meta name="twitter:title" content="Poukaz na nechty Trnava | Darčekový poukaz na Vianoce"', "gift card twitter title")
+expectIncludes(giftCard, '<meta name="twitter:title" content="Darčekový poukaz na nechty Trnava | diara manicure."', "gift card twitter title")
 expectIncludes(giftCard, "darcekovy-poukaz-na-nechty-trnava.jpg", "gift card uses SEO image filename")
 expectIncludes(giftCard, "utm_campaign=darcekove_poukazy", "gift card outbound links carry campaign attribution")
 expectIncludes(giftCard, "Darčekový poukaz od 40", "gift card has sticky buy bar copy")
@@ -225,10 +225,24 @@ for (const page of ["ako-dlho-vydrzia-gelove-nechty", "vianocne-nechty-2026"]) {
 }
 expectIncludes(readBuiltFile(".next/server/app/site-map.html"), 'content="noindex, follow"', "HTML site map stays out of search")
 
+// Opening hours, prices and questions: the same facts in the text and in the structured data.
+expectIncludes(home, "Po – Pia 8:00 – 20:00", "home shows the opening hours")
+expectIncludes(home, '"dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"', "salon schema hours")
+for (const [, question] of home.matchAll(/"@type":"Question","name":"([^"]+)"/g)) {
+  expectIncludes(home.replace(/<script[\s\S]*?<\/script>/g, ""), question, "home shows every question from its FAQ schema")
+}
+const priceArticle = readBuiltFile(".next/server/app/blog/kolko-stoja-gelove-nechty-trnava.html")
+expectTitle(priceArticle, "Gélové nechty v Trnave: cena a cenník | diara manicure.", "price article title")
+expectIncludes(priceArticle, "<table", "price article has the price table")
+expectMatchCount(priceArticle.replace(/<script[\s\S]*?<\/script>/g, ""), /Nové gélové nechty u nás v Trnave stoja \d+ €/g, 1, "price article says the price in its summary")
+expectTitle(readBuiltFile(".next/server/app/blog/nechty-na-svadbu-a-ples.html"), "Nechty na svadbu a ples v Trnave | diara manicure.", "wedding article title")
+expectIncludes(readBuiltFile(servicePages[0].file), "Spevnenie prirodzených nechtov gélom</h2>", "gel page explains strengthening")
+
 // Every gallery photo a built page points to must exist in public/ (some files are .jpg, some .jpeg).
 for (const file of fs.readdirSync(".next/server/app", { recursive: true })) {
   if (!String(file).endsWith(".html")) continue
   const html = readBuiltFile(`.next/server/app/${String(file).replaceAll("\\", "/")}`)
+  expectNotIncludes(html, "{price:", `${file}: price placeholder left in the page`)
   for (const [photo] of html.matchAll(/gelove-nechty-trnava-gallery-\d+\.jpe?g/g)) {
     if (!fs.existsSync(`public/${photo}`)) throw new Error(`${file}: missing photo ${photo}`)
   }

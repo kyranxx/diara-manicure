@@ -1,11 +1,12 @@
 import { fullAddress, openHours, siteConfig } from "@/lib/site-config"
+import { servicePages, servicePageUrl, type ServicePage } from "@/lib/service-pages"
 import { blogAuthor, blogPostUrl, blogPosts, formatBlogDate, type BlogPost } from "@/lib/blog-posts"
 
 const homeMarkdown = `# diara manicure.
 
-> Slovenský nechtový salón v Trnave.
+> Slovenské nechtové štúdio v Trnave.
 
-diara manicure. ponúka gélové nechty, manikúru a darčekové poukazy v Trnave. Dodržiavame prísne hygienické normy, parkovanie je zdarma a rezervácia je dostupná online.
+diara manicure. je nechtové štúdio na Hospodárskej 53 v Trnave. Ponúka gélové nechty, gél lak, spevnenie prirodzených nechtov, manikúru a darčekové poukazy. Dodržiavame prísne hygienické normy, parkovanie je zdarma a rezervácia je dostupná online.
 
 ## Rýchle odkazy
 
@@ -22,8 +23,14 @@ diara manicure. ponúka gélové nechty, manikúru a darčekové poukazy v Trnav
 - Facebook: ${siteConfig.facebookUrl}
 - Instagram: ${siteConfig.instagramUrl}
 
-## Služby
+## Služby a ceny
 
+- Nové gélové nechty: {price:nechtov - nové}, 2 h 20 min
+- Doplnenie gélových nechtov: {price:nechtov - doplnenie}, 2 h
+- Spevnenie prirodzených nechtov gélom: {price:spevnenie prirodzených}, 1 h 45 min
+- Gélová báza a gél lak: {price:gélová báza}, 1 h 30 min
+- Detailná suchá manikúra: {price:suchá manikúra}, 30 min
+- Odstránenie gélových nechtov: {price:odstránenie gélových}, 35 min
 - Živý cenník a zoznam služieb je dostupný na ${siteConfig.baseUrl}/api/services
 - Dokumentácia API je na ${siteConfig.baseUrl}/docs/api
 
@@ -97,55 +104,25 @@ Poukaz je vhodný ako darček pre manželku, priateľku, mamu, sestru alebo kole
 - Cenník služieb: ${siteConfig.baseUrl}/#cennik
 `
 
-const gelNailsMarkdown = `# Gélové nechty Trnava
+// One line per question: a line with a price that is no longer in the price list is left out whole.
+const servicePageMarkdown = (page: ServicePage) => `# ${page.title}
 
-Gélové nechty v salóne diara manicure. sú vhodné pre klientky, ktoré chcú pevnejší a dlhotrvajúci výsledok, predĺženie alebo korekciu tvaru nechtov. Častou voľbou sú aj jemné gélové nechty s prirodzeným vzhľadom.
+${page.intro}
 
-## Pre koho sú vhodné
+- Salón: ${siteConfig.name}, ${fullAddress}
+- Otváracie hodiny: Po – Pia ${openHours}, cez víkend zatvorené
+- Rezervácia: ${siteConfig.bookingUrl}
 
-- pevnejšie nechty na viac týždňov
-- jemné gélové nechty, francúzska manikúra, babyboomer alebo decentné zdobenie
-- klientky, ktoré chcú pravidelné doplnenie približne po 3 týždňoch
+${(page.details ?? []).map(({ title, text }) => `- **${title}:** ${text}`).join("\n")}
+
+## Časté otázky
+
+${page.faqs.map(({ question, answer }) => `- **${question}** ${answer}`).join("\n")}
 
 ## Odkazy
 
-- Rezervácia: ${siteConfig.bookingUrl}
+- Celá stránka: ${servicePageUrl(page.slug)}
 - Cenník: ${siteConfig.baseUrl}/#cennik
-- Článok o výdrži: ${siteConfig.baseUrl}/blog/ako-dlho-vydrzia-gelove-nechty
-`
-
-const gelPolishMarkdown = `# Gél lak Trnava
-
-Gél lak je vhodný pre prirodzené kratšie nechty, keď klientka chce farbu, lesk a rýchlejšiu aplikáciu bez predlžovania.
-
-## Pre koho je vhodný
-
-- prirodzené nechty bez predlžovania
-- jemnejší a prirodzenejší vzhľad
-- bežné nosenie a pravidelná údržba
-
-## Odkazy
-
-- Rezervácia: ${siteConfig.bookingUrl}
-- Cenník: ${siteConfig.baseUrl}/#cennik
-- Porovnanie služieb: ${siteConfig.baseUrl}/blog/rozdiel-gel-lak-gelova-modelacia
-`
-
-const manicureMarkdown = `# Manikúra Trnava
-
-Suchá manikúra v diara manicure. je zameraná na čisté nechtové okolie, upravený tvar a zdravý prirodzený vzhľad rúk.
-
-## Pre koho je vhodná
-
-- úprava prirodzených nechtov bez farby
-- príprava pred gél lakom alebo gélovou modeláciou
-- pravidelná starostlivosť o ruky
-
-## Odkazy
-
-- Rezervácia: ${siteConfig.bookingUrl}
-- Cenník: ${siteConfig.baseUrl}/#cennik
-- Kontakt: ${siteConfig.baseUrl}/#visit
 `
 
 const apiDocsMarkdown = `# Public API and Agent Discovery
@@ -180,9 +157,7 @@ const markdownByPath = new Map<string, string>([
   ["/blog", blogIndexMarkdown],
   ...blogPosts.map((post): [string, string] => [`/blog/${post.slug}`, blogPostMarkdown(post)]),
   ["/darcekove-poukazy", giftCardsMarkdown],
-  ["/sluzby/gelove-nechty-trnava", gelNailsMarkdown],
-  ["/sluzby/gel-lak-trnava", gelPolishMarkdown],
-  ["/sluzby/manikura-trnava", manicureMarkdown],
+  ...servicePages.map((page): [string, string] => [`/sluzby/${page.slug}`, servicePageMarkdown(page)]),
   ["/docs/api", apiDocsMarkdown],
 ])
 

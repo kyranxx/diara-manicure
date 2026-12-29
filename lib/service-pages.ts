@@ -1,10 +1,13 @@
-import { siteConfig } from "@/lib/site-config"
+import type { Faq } from "@/lib/prices"
+import { openHours, siteConfig } from "@/lib/site-config"
 
 export type ServicePage = {
   slug: string
   title: string
   shortTitle: string
   description: string
+  /** Search description with live prices ({price:text}); `description` is used when a price is missing. */
+  priceDescription: string
   image: string
   heroAlt: string
   intro: string
@@ -19,29 +22,21 @@ export type ServicePage = {
   priceMatch: RegExp
   /** Matches review texts about this service. */
   reviewMatch: RegExp
+  /** Longer explanations of the single services on this page, with the same `{price:text}` as in faqs. */
+  details?: Array<{ title: string; text: string }>
   /** `{price:text}` in an answer becomes the live price of the price list item whose title contains the text. */
   faqs: Faq[]
-}
-
-type Faq = { question: string; answer: string }
-
-/** Fills in live prices; a question whose price is no longer in the price list is left out. */
-export function fillFaqPrices(faqs: Faq[], priceList: Array<{ title: string; price: string }>): Faq[] {
-  return faqs.flatMap((faq) => {
-    let missing = false
-    const answer = faq.answer.replace(/\{price:([^}]+)\}/g, (_, text: string) => {
-      const price = priceList.find((item) => item.title.toLowerCase().includes(text.toLowerCase()))?.price.trim()
-      if (!price) missing = true
-      return (price ?? "").replace(/\s*€$/, " €")
-    })
-    return missing ? [] : [{ question: faq.question, answer }]
-  })
 }
 
 const locationFaq = {
   question: "Kde sa nachádzate a dá sa pri salóne parkovať?",
   answer:
     "Salón diara manicure. nájdete v Trnave na Hospodárskej 53. Priamo pred vchodom máme vlastné parkovanie zdarma.",
+}
+
+const hoursFaq = {
+  question: "Kedy máte otvorené?",
+  answer: `Od pondelka do piatka ${openHours}, cez víkend je zatvorené. Na nechty tak môžete prísť aj podvečer po práci.`,
 }
 
 const bookingFaq = {
@@ -63,6 +58,8 @@ export const servicePages: ServicePage[] = [
     shortTitle: "Gélové nechty",
     description:
       "Jemné gélové nechty v Trnave s precíznou modeláciou, doplnením a odporúčaním starostlivosti. Pozrite si cenník a voľné termíny.",
+    priceDescription:
+      "Gélové nechty v Trnave: nové {price:nechtov - nové}, doplnenie {price:nechtov - doplnenie}. V cene je manikúra aj francúzska. 5,0 ★ na Google, parkovanie zdarma, termíny online.",
     image: "/gelove-nechty-trnava-gallery-47.jpeg",
     heroAlt: "Biela francúzska manikúra na gélových nechtoch v diara manicure. Trnava",
     intro:
@@ -82,13 +79,35 @@ export const servicePages: ServicePage[] = [
       "pri vode a čistiacich prostriedkoch používajte rukavice",
       "na doplnenie príďte približne po 3 týždňoch",
     ],
-    priceMatch: /modelácia|spevnenie prirodzených nechtov gélom|odstránenie gélových|predĺženie nechtu/i,
+    priceMatch: /modelácia|spevnenie prirodzených nechtov gélom|odstránenie|predĺženie nechtu/i,
     reviewMatch: /gél|gel/i,
+    details: [
+      {
+        title: "Nové gélové nechty",
+        text: "Nechty predĺžime na šablóny a vymodelujeme tvar aj dĺžku, ktorú si vyberiete. Nová modelácia stojí {price:nechtov - nové} a trvá 2 hodiny a 20 minút. Detailná manikúra a farba sú v cene.",
+      },
+      {
+        title: "Doplnenie gélových nechtov",
+        text: "Po troch týždňoch gél pri kožičke odrastie. Pri doplnení odrastenú časť vyrovnáme, necht spevníme a môžete zmeniť farbu aj zdobenie. Doplnenie stojí {price:nechtov - doplnenie} a trvá 2 hodiny.",
+      },
+      {
+        title: "Spevnenie prirodzených nechtov gélom",
+        text: "Pre klientky, ktoré majú vlastnú dĺžku, ale nechty sa im lámu. Gél nanesieme na prirodzený necht bez predlžovania, dĺžka zostane vaša. Spevnenie stojí {price:spevnenie prirodzených}, trvá 1 hodinu a 45 minút a v cene je manikúra aj farba.",
+      },
+      {
+        title: "Francúzska manikúra",
+        text: "Klasické biele špičky alebo jemnejšia mikro francúzska. Robíme ju pri nových nechtoch, doplnení, spevnení aj pri gélovej báze s gél lakom a neplatí sa za ňu príplatok.",
+      },
+      {
+        title: "Odstránenie gélových nechtov",
+        text: "Ak už ďalšiu modeláciu nechcete, gél šetrne zbrúsime a necht upravíme. Odstránenie gélových nechtov stojí {price:odstránenie gélových} a trvá 35 minút, odstránenie akrylových {price:odstránenie akrylových} a 45 minút. Keď pokračujete novou gélovou službou, starý gél odstránime v rámci nej.",
+      },
+    ],
     faqs: [
       {
         question: "Koľko stoja gélové nechty v Trnave?",
         answer:
-          "Aktuálne ceny nových gélových nechtov, doplnenia, spevnenia aj odstránenia sú v cenníku vyššie. Nové nechty, doplnenie aj spevnenie zahŕňajú detailnú manikúru a výber farby, francúzskej manikúry alebo jemného zdobenia.",
+          "Nové gélové nechty u nás stoja {price:nechtov - nové}, doplnenie {price:nechtov - doplnenie} a spevnenie prirodzených nechtov {price:spevnenie prirodzených}. V cene je detailná manikúra a výber farby, francúzskej manikúry alebo jemného zdobenia.",
       },
       {
         question: "Ako dlho vydržia gélové nechty?",
@@ -97,7 +116,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         question: "Ako dlho trvá modelácia gélových nechtov?",
-        answer: "Nové gélové nechty trvajú približne 1,5 až 2 hodiny. Doplnenie je zvyčajne rýchlejšie.",
+        answer: "Na nové gélové nechty si vyhraďte 2 hodiny a 20 minút, na doplnenie 2 hodiny.",
       },
       {
         question: "Čo ak sa mi zlomí necht?",
@@ -120,10 +139,19 @@ export const servicePages: ServicePage[] = [
           "Výber farby, francúzska manikúra a jemné zdobenie sú v cene nových gélových nechtov, doplnenia aj spevnenia. Za extra dizajn je príplatok {price:extra dizajn}.",
       },
       locationFaq,
+      hoursFaq,
       bookingFaq,
       cancelFaq,
     ],
     relatedArticles: [
+      {
+        title: "Koľko stoja gélové nechty v Trnave?",
+        href: "/blog/kolko-stoja-gelove-nechty-trnava",
+      },
+      {
+        title: "Nechty na svadbu a ples v Trnave",
+        href: "/blog/nechty-na-svadbu-a-ples",
+      },
       {
         title: "Ako dlho vydržia gélové nechty?",
         href: "/blog/ako-dlho-vydrzia-gelove-nechty",
@@ -140,6 +168,8 @@ export const servicePages: ServicePage[] = [
     shortTitle: "Gél lak",
     description:
       "Gél lak v Trnave pre prirodzené nechty s lesklou farbou a rýchlejšou aplikáciou. Pozrite si cenník a voľné termíny.",
+    priceDescription:
+      "Gél lak v Trnave za {price:gélová báza} vrátane gélovej bázy a detailnej manikúry. Vydrží 2 až 3 týždne. 5,0 ★ na Google, parkovanie zdarma, termíny online.",
     image: "/gelove-nechty-trnava-gallery-32.jpeg",
     heroAlt: "Ružový gél lak na kratšie nechty v Trnave",
     intro:
@@ -165,7 +195,11 @@ export const servicePages: ServicePage[] = [
       {
         question: "Koľko stojí gél lak v Trnave?",
         answer:
-          "Aktuálnu cenu gélovej bázy s gél lakom nájdete v cenníku vyššie. Služba zahŕňa detailnú manikúru a výber farby, francúzskej manikúry alebo jemného zdobenia.",
+          "Gélová báza s gél lakom u nás stojí {price:gélová báza}. V cene je detailná manikúra a výber farby, francúzskej manikúry alebo jemného zdobenia.",
+      },
+      {
+        question: "Ako dlho trvá gél lak?",
+        answer: "Na gélovú bázu s gél lakom si vyhraďte hodinu a pol. Detailná manikúra je v tom čase zahrnutá.",
       },
       {
         question: "Ako dlho vydrží gél lak?",
@@ -183,6 +217,7 @@ export const servicePages: ServicePage[] = [
           "Na krátke nechty sa hodí gélová báza s gél lakom za {price:gélová báza}. Druhá možnosť je spevnenie prirodzených nechtov gélom za {price:spevnenie prirodzených}. Obe služby zahŕňajú detailnú manikúru aj výber farby.",
       },
       locationFaq,
+      hoursFaq,
       bookingFaq,
       cancelFaq,
     ],
@@ -190,6 +225,18 @@ export const servicePages: ServicePage[] = [
       {
         title: "Gél lak alebo gélová modelácia?",
         href: "/blog/rozdiel-gel-lak-gelova-modelacia",
+      },
+      {
+        title: "Ako bezpečne odstrániť gél lak?",
+        href: "/blog/ako-bezpecne-odstranit-gel-lak",
+      },
+      {
+        title: "Nechty na svadbu a ples v Trnave",
+        href: "/blog/nechty-na-svadbu-a-ples",
+      },
+      {
+        title: "Koľko stoja gélové nechty v Trnave?",
+        href: "/blog/kolko-stoja-gelove-nechty-trnava",
       },
     ],
   },
@@ -199,6 +246,8 @@ export const servicePages: ServicePage[] = [
     shortTitle: "Manikúra",
     description:
       "Suchá manikúra v Trnave so zameraním na čisté nechtové okolie, upravený tvar a zdravý prirodzený vzhľad rúk.",
+    priceDescription:
+      "Suchá manikúra v Trnave za {price:suchá manikúra}, trvá 30 minút. Čisté nechtové okolie a upravený tvar. 5,0 ★ na Google, parkovanie zdarma, termíny online.",
     image: "/studio-960.webp",
     heroAlt: "Interiér salónu diara manicure. v Trnave",
     intro:
@@ -229,7 +278,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Koľko stojí a ako dlho trvá manikúra?",
         answer:
-          "Aktuálnu cenu nájdete v cenníku vyššie. Detailná suchá manikúra trvá približne 30 minút.",
+          "Detailná suchá manikúra u nás stojí {price:suchá manikúra} a trvá približne 30 minút.",
       },
       {
         question: "Dá sa manikúra spojiť s gél lakom alebo gélovými nechtami?",
@@ -237,10 +286,15 @@ export const servicePages: ServicePage[] = [
           "Áno. Detailná manikúra je súčasťou gél laku, spevnenia aj gélových nechtov, takže ju pri týchto službách nemusíte objednávať zvlášť.",
       },
       locationFaq,
+      hoursFaq,
       bookingFaq,
       cancelFaq,
     ],
     relatedArticles: [
+      {
+        title: "Nechty na svadbu a ples v Trnave",
+        href: "/blog/nechty-na-svadbu-a-ples",
+      },
       {
         title: "Ako dlho vydržia gélové nechty?",
         href: "/blog/ako-dlho-vydrzia-gelove-nechty",

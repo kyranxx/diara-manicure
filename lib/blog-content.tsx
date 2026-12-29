@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Check, X } from "lucide-react"
 import { galleryImageSrc } from "@/lib/gallery"
-import { siteConfig } from "@/lib/site-config"
+import { openHours, siteConfig } from "@/lib/site-config"
 
 // Article bodies, keyed by slug from lib/blog-posts.ts. Plain h2/h3/p/ul are styled by the article page.
 
@@ -74,15 +74,14 @@ export const blogContent: Record<string, ReactNode> = {
             <p className="text-xl leading-relaxed">
                 &quot;Koľko stoja gélové nechty?&quot; je otázka, ktorú v salóne <strong>diara manicure.</strong> na
                 Hospodárskej 53 v Trnave počujeme takmer každý deň. Odpoveď závisí od toho, či chcete nové
-                nechty, doplnenie, alebo len spevniť vlastné nechty. Nižšie nájdete aktuálne ceny a vysvetlenie, čo
+                nechty, doplnenie, alebo len spevniť vlastné nechty. Ceny sú v tabuľke vyššie, tu vysvetľujeme, čo
                 presne v nich je.
             </p>
 
-            <h2>Aktuálne ceny sú vždy v cenníku pod článkom</h2>
+            <h2>Platia tieto ceny aj v rezervácii?</h2>
             <p>
-                Ceny pod týmto článkom sa načítavajú priamo z nášho rezervačného systému Bookio. Keď sa cena zmení,
-                zmení sa aj tu, takže nikdy neuvidíte starý cenník. Rovnaké ceny platia pri online rezervácii aj pri
-                objednaní telefonicky.
+                Áno. Tabuľka ukazuje náš aktuálny cenník, a keď sa cena zmení, zmení sa aj tu. Rovnaké ceny platia
+                pri online rezervácii aj pri objednaní telefonicky.
             </p>
 
             <h2>Čo je v cene gélových nechtov</h2>
@@ -131,7 +130,7 @@ export const blogContent: Record<string, ReactNode> = {
                 <li>zbrúsenie akrylu pri doplnení, ak prichádzate s akrylovými nechtami z iného salóna,</li>
                 <li>predĺženie jednotlivého nechta v rámci doplnenia (účtuje sa za kus).</li>
             </ul>
-            <p>Aktuálne sumy príplatkov sú v cenníku pod článkom.</p>
+            <p>Sumy príplatkov sú v tabuľke vyššie.</p>
 
             <Tip title="Tip od profesionálky">
                 Ak si nie ste istá, ktorú službu vybrať, objednajte si tú, ktorá je najbližšie k tomu, čo chcete. Na
@@ -439,13 +438,17 @@ export const blogContent: Record<string, ReactNode> = {
                 Termín si zarezervujte <strong>niekoľko týždňov vopred</strong>. V sezóne plesov a svadieb sa termíny
                 plnia rýchlejšie. Voľné termíny vidíte online v rezervácii.
             </p>
+            <p>
+                V našom nechtovom štúdiu na Hospodárskej 53 v Trnave máme otvorené od pondelka do piatka {openHours}. Na
+                sobotnú svadbu alebo ples si preto vyberte štvrtok alebo piatok, pokojne aj podvečer po práci.
+            </p>
 
             <Tip title="Tip pre nevesty">
                 Ak gélové nechty ešte nenosíte, príďte na skúšku približne mesiac pred svadbou. Zistíte, aký tvar a
                 dĺžka vám sedia, a pred svadbou už len prídete na doplnenie.
             </Tip>
 
-            <h2>Čo si vybrať na svadbu</h2>
+            <h2>Svadobné nechty: čo si vybrať</h2>
             <p>Nevesty u nás najčastejšie volia nadčasové a jemné dizajny:</p>
             <ul>
                 <li>
@@ -490,7 +493,7 @@ export const blogContent: Record<string, ReactNode> = {
                 <li>Kožičky si sami nestrihajte, postaráme sa o ne počas manikúry.</li>
                 <li>Prineste si fotku šiat, kytice alebo inšpirácie, ktorá sa vám páči.</li>
                 <li>Ak máte gélové nechty, objednajte sa na doplnenie, nie na nové nechty.</li>
-                <li>Naplánujte si dosť času, nové gélové nechty trvajú približne 1,5 až 2 hodiny.</li>
+                <li>Naplánujte si dosť času: nové gélové nechty trvajú 2 hodiny a 20 minút, doplnenie 2 hodiny.</li>
             </ul>
 
             <h2>Darček pre nevestu alebo družičky</h2>
@@ -663,7 +666,7 @@ export const blogContent: Record<string, ReactNode> = {
             <CheckList
                 bad
                 items={[
-                    ["Dlhší čas aplikácie", "nové nechty približne 1,5 až 2 hodiny"],
+                    ["Dlhší čas aplikácie", "nové nechty trvajú 2 hodiny a 20 minút"],
                     ["Vyššia cena", "náročnejšia práca"],
                     ["Zložitejšie odstránenie", "vyžaduje profesionálku"],
                     ["Pravidelná údržba", "doplnenie približne každé 3 týždne"],
@@ -683,7 +686,7 @@ export const blogContent: Record<string, ReactNode> = {
                     <tbody>
                         {[
                             ["Výdrž", "2 – 3 týždne", "3 – 4 týždne"],
-                            ["Čas návštevy", "kratší", "1,5 – 2 hod (nové)"],
+                            ["Čas návštevy", "1 h 30 min", "2 h 20 min (nové)"],
                             ["Predĺženie", "Nie", "Áno"],
                             ["Pevnosť", "Nižšia", "Vysoká"],
                         ].map(([label, a, b]) => (

@@ -1,15 +1,20 @@
 import { blogPostUrl, blogPosts } from "@/lib/blog-posts"
 import { galleryImages } from "@/lib/gallery"
+import { serviceTime } from "@/lib/prices"
+import { getServices, type Service } from "@/lib/services"
 import { fullAddress, openHours, siteConfig } from "@/lib/site-config"
 
 export const dynamic = "force-static"
+export const revalidate = 3600
 
-// Built from the same data as the pages, so hours, posts and photo count cannot go stale.
+// Built from the same data as the pages, so hours, prices, posts and photo count cannot go stale.
 const { baseUrl, bookingUrl } = siteConfig
 
-const llmsTxt = `# ${siteConfig.name}
+const priceLine = ({ title, price }: Service) => `- ${[title, price, serviceTime(title)].filter(Boolean).join(", ")}`
 
-> Slovenský nechtový salón v Trnave. Gélové nechty, manikúra, darčekové poukazy. Zakladateľka ${siteConfig.ownerName}. Adresa: ${fullAddress}.
+const llmsTxt = (services: Service[]) => `# ${siteConfig.name}
+
+> Slovenské nechtové štúdio v Trnave. Gélové nechty, gél lak, manikúra, darčekové poukazy. Zakladateľka ${siteConfig.ownerName}. Adresa: ${fullAddress}.
 
 Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechtov s láskou a profesionalitou. Dodržiavame prísne hygienické normy a pracujeme precízne. Parkovanie zdarma priamo pred vchodom. U nás môžete platiť aj kartou.
 
@@ -23,7 +28,8 @@ Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechto
 
 ## Služby a cenník
 
-- [Cenník služieb](${baseUrl}/#cennik): Kompletný cenník služieb nechtového štúdia – gélové nechty, gél lak, klasická manikúra. Ceny sa načítavajú dynamicky z Google Sheets.
+${services.map(priceLine).join("\n")}
+- [Cenník služieb](${baseUrl}/#cennik): Kompletný cenník služieb nechtového štúdia – gélové nechty, gél lak, klasická manikúra.
 - [Pozrieť voľné termíny](${bookingUrl}): Online rezervácia termínu cez systém Bookio. Nezáväzná rezervácia.
 - [Gélové nechty Trnava](${baseUrl}/sluzby/gelove-nechty-trnava): Sprievodca gélovou modeláciou vrátane jemných gélových nechtov, priebehom návštevy a starostlivosťou po návšteve.
 - [Gél lak Trnava](${baseUrl}/sluzby/gel-lak-trnava): Informácie pre klientky, ktoré chcú prirodzenejší výsledok bez predlžovania.
@@ -58,6 +64,6 @@ Vítame vás v našom salóne, kde sa staráme o krásu a zdravie vašich nechto
 ${blogPosts.map((post) => `- [${post.shortTitle}](${blogPostUrl(post.slug)}): ${post.description}`).join("\n")}
 `
 
-export function GET() {
-  return new Response(llmsTxt, { headers: { "Content-Type": "text/plain; charset=UTF-8" } })
+export async function GET() {
+  return new Response(llmsTxt(await getServices()), { headers: { "Content-Type": "text/plain; charset=UTF-8" } })
 }

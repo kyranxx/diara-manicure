@@ -2,7 +2,7 @@ import Link from "next/link"
 import { FacebookIcon, InstagramIcon } from "@/components/social-icons"
 import { ThemeAwareLogo } from "@/components/theme-aware-logo"
 import type { TranslationMessages } from "@/lib/i18n"
-import { siteConfig } from "@/lib/site-config"
+import { openHours, siteConfig } from "@/lib/site-config"
 
 export function Footer({ t }: { t: TranslationMessages }) {
     return (
@@ -18,6 +18,22 @@ export function Footer({ t }: { t: TranslationMessages }) {
                             sizes="(max-width: 768px) 192px, 224px"
                         />
                         <p className="text-sm font-medium text-black dark:text-white tracking-wide">{t.footer.tagline}</p>
+                        <address className="text-center text-sm not-italic leading-6 text-muted-foreground">
+                            <a
+                                href={siteConfig.googleReviewsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="transition-colors hover:text-primary"
+                            >
+                                {`${siteConfig.addressLine1}, ${siteConfig.postalCode} ${siteConfig.city}`}
+                            </a>
+                            <br />
+                            <a href={siteConfig.phoneHref} className="transition-colors hover:text-primary">
+                                {siteConfig.phone}
+                            </a>
+                            <br />
+                            {`${t.contact.hoursDays} ${openHours}`}
+                        </address>
                     </div>
 
                     <div className="text-center">

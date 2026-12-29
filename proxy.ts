@@ -4,7 +4,6 @@ import { getDiscoveryLinkHeader } from "@/lib/discovery-links"
 import { supportedMarkdownPaths } from "@/lib/markdown-content"
 
 const markdownPathSet = new Set(supportedMarkdownPaths)
-const linkHeaderPathSet = new Set(["/", "/blog", "/docs/api"])
 
 function wantsMarkdown(request: NextRequest) {
   const accept = request.headers.get("accept")?.toLowerCase() ?? ""
@@ -12,7 +11,7 @@ function wantsMarkdown(request: NextRequest) {
 }
 
 function shouldAdvertise(pathname: string) {
-  return linkHeaderPathSet.has(pathname) || pathname.startsWith("/blog/")
+  return markdownPathSet.has(pathname)
 }
 
 export function proxy(request: NextRequest) {
@@ -44,5 +43,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/blog/:path*", "/docs/api"],
+  matcher: ["/", "/blog/:path*", "/sluzby/:path*", "/darcekove-poukazy", "/docs/api"],
 }
