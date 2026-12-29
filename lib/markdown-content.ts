@@ -88,15 +88,6 @@ Poukaz je vhodný ako darček pre manželku, priateľku, mamu, sestru alebo kole
 - Poukaz príde emailom.
 - Pri objednávke je možné pridať osobné venovanie.
 
-## Vhodné vyhľadávania
-
-- darček pre ženu Trnava
-- darček pre manželku Trnava
-- darček pre priateľku Trnava
-- darček pre mamu Trnava
-- poukaz na manikúru Trnava
-- poukaz na nechty Trnava
-
 ## Odkazy
 
 - Informácie o poukazoch: ${siteConfig.giftCardPageUrl}

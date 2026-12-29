@@ -15,7 +15,6 @@ export const siteConfig = {
   googleWriteReviewUrl: "https://g.page/r/CSZ4hWHlkgtTEBM/review",
   // Google Maps rating, copied by hand from the Maps profile (the API token expired). Last checked 2026-12-10.
   googleRating: { ratingValue: 5, reviewCount: 82 },
-  quickbookUrl: "https://quickbook.sk/nechty/diara-manicure",
   // Opening hours, closed on weekends. The day names shown on the page are in lib/i18n.ts (hoursDays).
   openDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   opens: "08:00",

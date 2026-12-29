@@ -53,13 +53,6 @@ const SchemaMarkup = ({ faqs }: { faqs: Faq[] }) => {
         "closes": siteConfig.closes
       }
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": siteConfig.googleRating.ratingValue,
-      "reviewCount": siteConfig.googleRating.reviewCount,
-      "bestRating": 5,
-      "worstRating": 1
-    },
     "priceRange": "€€",
     "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
     "currenciesAccepted": "EUR",
@@ -135,8 +128,7 @@ const SchemaMarkup = ({ faqs }: { faqs: Faq[] }) => {
       siteConfig.instagramUrl,
       siteConfig.facebookUrl,
       siteConfig.googleReviewsUrl,
-      siteConfig.bookingUrl,
-      siteConfig.quickbookUrl
+      siteConfig.bookingUrl
     ],
     "areaServed": [
       {
