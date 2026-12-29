@@ -30,7 +30,6 @@ diara manicure. je nechtové štúdio na Hospodárskej 53 v Trnave. Ponúka gél
 - Spevnenie prirodzených nechtov gélom: {price:spevnenie prirodzených}, 1 h 45 min
 - Gélová báza a gél lak: {price:gélová báza}, 1 h 30 min
 - Detailná suchá manikúra: {price:suchá manikúra}, 30 min
-- Pánska manikúra bez lakovania: {price:pánska manikúra|suchá manikúra}, 30 min
 - Odstránenie gélových nechtov: {price:odstránenie gélových}, 35 min
 - Živý cenník a zoznam služieb je dostupný na ${siteConfig.baseUrl}/api/services
 - Dokumentácia API je na ${siteConfig.baseUrl}/docs/api
@@ -38,6 +37,7 @@ diara manicure. je nechtové štúdio na Hospodárskej 53 v Trnave. Ponúka gél
 ## Poznámky
 
 - Rezervácia prebieha cez Bookio.
+- Manikúru robíme aj mužom, objednajú si bežnú Detailnú suchú manikúru.
 - Platba kartou je podporovaná.
 - Parkovanie a káva sú zdarma.
 `

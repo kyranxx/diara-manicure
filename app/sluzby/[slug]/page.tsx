@@ -39,7 +39,8 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
   }
 
   const url = servicePageUrl(page.slug)
-  const description = fillPrices(page.priceDescription, await getServices()) ?? page.description
+  const description =
+    (page.priceDescription && fillPrices(page.priceDescription, await getServices())) || page.description
 
   return {
     title: `${page.title} | diara manicure.`,
@@ -82,7 +83,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
   const t = translations[defaultLanguage]
   const url = servicePageUrl(page.slug)
   const [priceList, { reviews }] = await Promise.all([getServices(), getReviewsData()])
-  const prices = priceList.filter((item) => page.priceMatch.test(item.title))
+  const prices = priceList.filter((item) => page.priceMatch?.test(item.title))
   const faqs = fillFaqPrices(page.faqs, priceList)
   const details = (page.details ?? []).flatMap(({ title, text }) => {
     const filled = fillPrices(text, priceList)
@@ -112,14 +113,16 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
       "@type": "City",
       name: "Trnava",
     },
-    offers: prices.map((item) => ({
-      "@type": "Offer",
-      name: item.title,
-      price: item.price.replace(/[^\d.,]/g, "").replace(",", "."),
-      priceCurrency: "EUR",
-      url: siteConfig.bookingUrl,
-      availability: "https://schema.org/InStock",
-    })),
+    ...(prices.length > 0 && {
+      offers: prices.map((item) => ({
+        "@type": "Offer",
+        name: item.title,
+        price: item.price.replace(/[^\d.,]/g, "").replace(",", "."),
+        priceCurrency: "EUR",
+        url: siteConfig.bookingUrl,
+        availability: "https://schema.org/InStock",
+      })),
+    }),
   }
 
   const breadcrumbSchema = {

@@ -7,7 +7,7 @@ export type ServicePage = {
   shortTitle: string
   description: string
   /** Search description with live prices ({price:text}); `description` is used when a price is missing. */
-  priceDescription: string
+  priceDescription?: string
   image: string
   heroAlt: string
   intro: string
@@ -18,8 +18,8 @@ export type ServicePage = {
     title: string
     href: string
   }>
-  /** Matches price list item titles shown on this page. */
-  priceMatch: RegExp
+  /** Matches price list item titles shown on this page; without it the page shows no prices. */
+  priceMatch?: RegExp
   /** Matches review texts about this service. */
   reviewMatch: RegExp
   /** Longer explanations of the single services on this page, with the same `{price:text}` as in faqs. */
@@ -316,12 +316,10 @@ export const servicePages: ServicePage[] = [
     shortTitle: "Pánska manikúra",
     description:
       "Pánska manikúra v Trnave: čisté a upravené nechty bez laku, prirodzený vzhľad a termíny aj podvečer po práci.",
-    priceDescription:
-      "Pánska manikúra v Trnave za {price:pánska manikúra|suchá manikúra}, trvá 30 minút. Čisté a upravené nechty bez laku. 5,0 ★ na Google, parkovanie zdarma, termíny online.",
     image: "/studio-960.webp",
     heroAlt: "Pracovný stôl na manikúru v salóne diara manicure. v Trnave",
     intro:
-      "Manikúru robíme aj mužom. Je to naša detailná suchá manikúra bez lakovania: nechty vyčistíme, odstránime kožičku, upravíme tvar a na záver nanesieme olejček. Ruky potom vyzerajú upravene a prirodzene.",
+      "Manikúru robíme aj mužom. Je to naša bežná suchá manikúra bez lakovania: nechty vyčistíme, odstránime kožičku, upravíme tvar a na záver nanesieme olejček. Ruky potom vyzerajú upravene a prirodzene.",
     bestFor: [
       "mužov, ktorí pracujú rukami a chcú mať nechty čisté a upravené",
       "mužov, ktorým je v práci vidieť na ruky, napríklad v kancelárii alebo v obchode",
@@ -338,7 +336,6 @@ export const servicePages: ServicePage[] = [
       "pri práci s chémiou a čistiacimi prostriedkami noste rukavice",
       "kožičku si doma nevystrihujte, nechajte ju na ďalšiu návštevu",
     ],
-    priceMatch: /(suchá|pánska) manikúra/i,
     // Only reviews of the manicure itself; the others praise gel nails, colours and French manicure.
     reviewMatch: /úprav\S* nechtov|dôkladn\S* manik|absolvovala manikúru/i,
     details: [
@@ -363,7 +360,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Robíte aj pánsku manikúru?",
         answer:
-          "Áno, muži sú u nás vítaní. Pánska manikúra je detailná suchá manikúra: čistenie nechtov, odstránenie kožičky, úprava tvaru a olejček.",
+          "Áno, muži sú u nás vítaní. Nie je to samostatná služba, objednáte si bežnú manikúru: čistenie nechtov, odstránenie kožičky, úprava tvaru a olejček.",
       },
       {
         question: "Budem mať nalakované nechty?",
@@ -371,9 +368,8 @@ export const servicePages: ServicePage[] = [
           "Nie. Pánska manikúra je bez lakovania. Nechty zostanú prirodzené, len čisté a upravené.",
       },
       {
-        question: "Koľko stojí pánska manikúra a ako dlho trvá?",
-        answer:
-          "Pánska manikúra u nás stojí {price:pánska manikúra|suchá manikúra} a trvá približne 30 minút.",
+        question: "Ako dlho trvá pánska manikúra?",
+        answer: "Približne 30 minút.",
       },
       {
         question: "Ako často chodiť na manikúru?",
