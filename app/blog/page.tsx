@@ -173,7 +173,7 @@ export default function BlogPage() {
 
                             <section className="mt-16">
                                 <h2 className="mb-4 text-2xl font-light">Služby v Trnave</h2>
-                                <div className="grid gap-3 sm:grid-cols-3">
+                                <div className="grid gap-3 sm:grid-cols-2">
                                     {servicePages.map((service) => (
                                         <Link
                                             key={service.slug}

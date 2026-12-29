@@ -58,6 +58,11 @@ const faqs = [
       "Na služby v ponuke diara manicure., napríklad manikúru, gél lak alebo gélové nechty podľa aktuálneho cenníka.",
   },
   {
+    question: "Hodí sa poukaz aj ako darček pre muža?",
+    answer:
+      "Áno. Poukaz sa dá využiť aj na pánsku manikúru, teda úpravu nechtov bez lakovania.",
+  },
+  {
     question: "Je poukaz vhodný ako darček na poslednú chvíľu?",
     answer:
       "Áno. Keďže príde emailom, je praktický aj vtedy, keď potrebujete darček rýchlo.",

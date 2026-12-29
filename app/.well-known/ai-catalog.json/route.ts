@@ -36,6 +36,7 @@ export async function GET() {
           url: `${siteConfig.baseUrl}/.well-known/agent-skills/index.json`,
           representativeQueries: [
             "How do I book a manicure appointment?",
+            "Where can men get a manicure in Trnava?",
             "How do I contact the studio?",
           ],
         },

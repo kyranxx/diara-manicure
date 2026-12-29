@@ -107,6 +107,15 @@ const SchemaMarkup = ({ faqs }: { faqs: Faq[] }) => {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
+            "name": "Pánska manikúra",
+            "description": "Suchá manikúra pre mužov bez lakovania: čistenie nechtov, odstránenie kožičky, úprava tvaru a olejček",
+            "url": "https://www.diaramanicure.sk/sluzby/panska-manikura-trnava"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
             "name": "Nail art a zdobenie",
             "description": "Kreatívny nail art a dizajn podľa požiadaviek"
           }

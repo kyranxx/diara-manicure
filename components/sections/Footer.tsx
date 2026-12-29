@@ -63,6 +63,9 @@ export function Footer({ t }: { t: TranslationMessages }) {
                             <Link href="/sluzby/manikura-trnava" className="transition-colors hover:text-primary">
                                 {t.footer.manicure}
                             </Link>
+                            <Link href="/sluzby/panska-manikura-trnava" className="transition-colors hover:text-primary">
+                                {t.footer.mensManicure}
+                            </Link>
                         </div>
                     </div>
 

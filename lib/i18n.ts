@@ -136,6 +136,11 @@ const sk = {
         answer:
           "Áno, špecializujeme sa na gélové nechty, ale v ponuke je aj gél lak, spevnenie prirodzených nechtov a klasická manikúra.",
       },
+      {
+        question: "Robíte aj pánsku manikúru?",
+        answer:
+          "Áno, muži sú u nás vítaní. Detailná suchá manikúra zahŕňa čistenie nechtov, odstránenie kožičky, úpravu tvaru a olejček. Je bez lakovania a trvá približne 30 minút.",
+      },
     ],
   },
   giftCards: {
@@ -166,6 +171,7 @@ const sk = {
     gelNails: "Gélové nechty",
     gelPolish: "Gél lak",
     manicure: "Manikúra",
+    mensManicure: "Pánska manikúra",
     siteMap: "Mapa stránky",
     cookieSettings: "Nastavenia cookies",
   },
@@ -324,6 +330,11 @@ const en: TranslationMessages = {
         answer:
           "Yes, we specialize in gel nails, and we also offer gel polish and classic manicure in Trnava.",
       },
+      {
+        question: "Do you do manicures for men?",
+        answer:
+          "Yes, men are welcome. Our detailed dry manicure includes nail cleaning, cuticle removal, shaping and cuticle oil. There is no polish and it takes about 30 minutes.",
+      },
     ],
   },
   giftCards: {
@@ -354,6 +365,7 @@ const en: TranslationMessages = {
     gelNails: "Gel nails",
     gelPolish: "Gel polish",
     manicure: "Manicure",
+    mensManicure: "Men's manicure",
     siteMap: "Site map",
     cookieSettings: "Cookie settings",
   },
@@ -510,6 +522,11 @@ const uk: TranslationMessages = {
         answer:
           "Так, ми спеціалізуємося на гелевих нігтях, але також пропонуємо гель-лак і класичний манікюр у Трнаві.",
       },
+      {
+        question: "Чи робите ви чоловічий манікюр?",
+        answer:
+          "Так, ми раді бачити й чоловіків. Детальний сухий манікюр включає чищення нігтів, видалення кутикули, надання форми та олійку для кутикули. Він без покриття лаком і триває приблизно 30 хвилин.",
+      },
     ],
   },
   giftCards: {
@@ -540,6 +557,7 @@ const uk: TranslationMessages = {
     gelNails: "Гелеві нігті",
     gelPolish: "Гель-лак",
     manicure: "Манікюр",
+    mensManicure: "Чоловічий манікюр",
     siteMap: "Карта сайту",
     cookieSettings: "Налаштування cookie",
   },
@@ -696,6 +714,11 @@ const sr: TranslationMessages = {
         answer:
           "Da, specijalizovani smo za gel nokte, a u ponudi su i gel lak i klasičan manikir u Trnavi.",
       },
+      {
+        question: "Radite li i muški manikir?",
+        answer:
+          "Da, i muškarci su dobrodošli. Detaljan suvi manikir obuhvata čišćenje noktiju, uklanjanje zanoktica, oblikovanje noktiju i ulje za zanoktice. Radi se bez lakiranja i traje oko 30 minuta.",
+      },
     ],
   },
   giftCards: {
@@ -726,6 +749,7 @@ const sr: TranslationMessages = {
     gelNails: "Gel nokti",
     gelPolish: "Gel lak",
     manicure: "Manikir",
+    mensManicure: "Muški manikir",
     siteMap: "Mapa sajta",
     cookieSettings: "Podešavanja kolačića",
   },

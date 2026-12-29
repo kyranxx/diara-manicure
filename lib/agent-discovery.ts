@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { servicePageUrl } from "@/lib/service-pages"
 import { fullAddress, siteConfig } from "@/lib/site-config"
 
 export type AgentSkill = {
@@ -109,6 +110,7 @@ Help a customer reach the official diara manicure booking flow quickly and safel
 ## Guidance
 
 - Prefer the official online booking page: ${siteConfig.bookingUrl}
+- For a men's manicure (pánska manikúra), see ${servicePageUrl("panska-manikura-trnava")}; in Bookio choose "Detailná suchá manikúra"
 - If the user wants gift-card information, use: ${siteConfig.giftCardPageUrl}
 - If the user wants to buy a gift card now, use: ${siteConfig.giftCardUrl}
 - If the user needs direct contact, offer phone ${siteConfig.phone} and Messenger ${siteConfig.messengerUrl}

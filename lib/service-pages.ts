@@ -36,7 +36,7 @@ const locationFaq = {
 
 const hoursFaq = {
   question: "Kedy máte otvorené?",
-  answer: `Od pondelka do piatka ${openHours}, cez víkend je zatvorené. Na nechty tak môžete prísť aj podvečer po práci.`,
+  answer: `Od pondelka do piatka ${openHours}, cez víkend je zatvorené. K nám tak môžete prísť aj podvečer po práci.`,
 }
 
 const bookingFaq = {
@@ -48,7 +48,7 @@ const bookingFaq = {
 const cancelFaq = {
   question: "Môžem termín zrušiť alebo presunúť?",
   answer:
-    "Áno, kedykoľvek. Dajte nám, prosím, vedieť čo najskôr, aby sme miesto mohli ponúknuť inej zákazníčke.",
+    "Áno, kedykoľvek. Dajte nám, prosím, vedieť čo najskôr, aby sme miesto mohli ponúknuť niekomu inému.",
 }
 
 export const servicePages: ServicePage[] = [
@@ -285,6 +285,11 @@ export const servicePages: ServicePage[] = [
         answer:
           "Áno. Detailná manikúra je súčasťou gél laku, spevnenia aj gélových nechtov, takže ju pri týchto službách nemusíte objednávať zvlášť.",
       },
+      {
+        question: "Je manikúra aj pre mužov?",
+        answer:
+          "Áno. Suchá manikúra je bez lakovania, takže sa hodí aj pre mužov. Viac nájdete na našej stránke Pánska manikúra v Trnave.",
+      },
       locationFaq,
       hoursFaq,
       bookingFaq,
@@ -292,12 +297,106 @@ export const servicePages: ServicePage[] = [
     ],
     relatedArticles: [
       {
+        title: "Pánska manikúra v Trnave",
+        href: "/sluzby/panska-manikura-trnava",
+      },
+      {
         title: "Nechty na svadbu a ples v Trnave",
         href: "/blog/nechty-na-svadbu-a-ples",
       },
       {
         title: "Ako dlho vydržia gélové nechty?",
         href: "/blog/ako-dlho-vydrzia-gelove-nechty",
+      },
+    ],
+  },
+  {
+    slug: "panska-manikura-trnava",
+    title: "Pánska manikúra v Trnave",
+    shortTitle: "Pánska manikúra",
+    description:
+      "Pánska manikúra v Trnave: čisté a upravené nechty bez laku, prirodzený vzhľad a termíny aj podvečer po práci.",
+    priceDescription:
+      "Pánska manikúra v Trnave za {price:pánska manikúra|suchá manikúra}, trvá 30 minút. Čisté a upravené nechty bez laku. 5,0 ★ na Google, parkovanie zdarma, termíny online.",
+    image: "/studio-960.webp",
+    heroAlt: "Pracovný stôl na manikúru v salóne diara manicure. v Trnave",
+    intro:
+      "Manikúru robíme aj mužom. Je to naša detailná suchá manikúra bez lakovania: nechty vyčistíme, odstránime kožičku, upravíme tvar a na záver nanesieme olejček. Ruky potom vyzerajú upravene a prirodzene.",
+    bestFor: [
+      "mužov, ktorí pracujú rukami a chcú mať nechty čisté a upravené",
+      "mužov, ktorým je v práci vidieť na ruky, napríklad v kancelárii alebo v obchode",
+      "ženíchov a všetkých, ktorých čaká pohovor alebo iná dôležitá udalosť",
+      "tých, ktorí ešte na manikúre neboli",
+    ],
+    process: [
+      "najprv vyčistíme nechty a odstránime kožičku",
+      "upravíme tvar nechtov podľa toho, čo vám vyhovuje",
+      "na záver nanesieme olejček na kožičku, bez lakovania",
+    ],
+    aftercare: [
+      "ruky a kožičku si pravidelne natierajte krémom alebo olejčekom",
+      "pri práci s chémiou a čistiacimi prostriedkami noste rukavice",
+      "kožičku si doma nevystrihujte, nechajte ju na ďalšiu návštevu",
+    ],
+    priceMatch: /(suchá|pánska) manikúra/i,
+    // Only reviews of the manicure itself; the others praise gel nails, colours and French manicure.
+    reviewMatch: /úprav\S* nechtov|dôkladn\S* manik|absolvovala manikúru/i,
+    details: [
+      {
+        title: "Upravené nechty bez laku",
+        text: "Nechty nelakujeme ani nepredlžujeme. Zostanú prirodzené, len čisté, v peknom tvare a bez prerastenej kožičky.",
+      },
+      {
+        title: "Ruky po manuálnej práci",
+        text: "V dielni, na stavbe aj v záhrade dostanú ruky zabrať. Nechty vyčistíme a upravíme ich tvar aj okolie. Keďže na nich nie je lak, pri práci sa nemá čo odlúpiť.",
+      },
+      {
+        title: "Pred svadbou alebo pohovorom",
+        text: "Ruky je vidieť pri zoznámení, pri podpise aj na svadobných fotkách. Príďte pár dní vopred a termín si rezervujte radšej skôr, aby ste si mohli vybrať čas.",
+      },
+      {
+        title: "Prvýkrát na manikúre",
+        text: "Nemusíte nič vedieť ani sa nijako pripravovať. Povedzte nám, čo vám na nechtoch prekáža, a všetko vám vysvetlíme na mieste. Počítajte približne s 30 minútami.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Robíte aj pánsku manikúru?",
+        answer:
+          "Áno, muži sú u nás vítaní. Pánska manikúra je detailná suchá manikúra: čistenie nechtov, odstránenie kožičky, úprava tvaru a olejček.",
+      },
+      {
+        question: "Budem mať nalakované nechty?",
+        answer:
+          "Nie. Pánska manikúra je bez lakovania. Nechty zostanú prirodzené, len čisté a upravené.",
+      },
+      {
+        question: "Koľko stojí pánska manikúra a ako dlho trvá?",
+        answer:
+          "Pánska manikúra u nás stojí {price:pánska manikúra|suchá manikúra} a trvá približne 30 minút.",
+      },
+      {
+        question: "Ako často chodiť na manikúru?",
+        answer:
+          "Závisí to od toho, ako rýchlo vám rastú nechty a čo robíte rukami. Ak chcete mať ruky upravené stále, príďte vždy, keď nechty a kožička odrastú. Môžete prísť aj jednorazovo, napríklad pred svadbou.",
+      },
+      {
+        question: "Ako sa objednám?",
+        answer:
+          "Termín si rezervujete online cez Bookio, kde vidíte všetky voľné termíny. Vyberte si službu Detailná suchá manikúra, je rovnaká pre mužov aj ženy. Platiť môžete v hotovosti aj kartou.",
+      },
+      locationFaq,
+      hoursFaq,
+      cancelFaq,
+    ],
+    relatedArticles: [
+      {
+        title: "Manikúra v Trnave",
+        href: "/sluzby/manikura-trnava",
+      },
+      {
+        title: "Nechty na svadbu a ples v Trnave",
+        href: "/blog/nechty-na-svadbu-a-ples",
       },
     ],
   },

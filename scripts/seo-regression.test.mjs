@@ -171,6 +171,11 @@ const servicePages = [
     url: `${baseUrl}/sluzby/manikura-trnava`,
     title: "Manikúra v Trnave | diara manicure.",
   },
+  {
+    file: ".next/server/app/sluzby/panska-manikura-trnava.html",
+    url: `${baseUrl}/sluzby/panska-manikura-trnava`,
+    title: "Pánska manikúra v Trnave | diara manicure.",
+  },
 ]
 
 for (const page of servicePages) {
@@ -189,6 +194,22 @@ for (const page of servicePages) {
     throw new Error(`${page.url}: expected at least 400 visible words`)
   }
 }
+
+// Men's manicure: its own page, and a mention wherever people and AI tools look for services.
+const mensManicure = readBuiltFile(".next/server/app/sluzby/panska-manikura-trnava.html")
+expectMatchCount(mensManicure, /<h1\b/gi, 1, "men's manicure page has one H1")
+expectIncludes(mensManicure, "Robíte aj pánsku manikúru?", "men's manicure page answers the main question")
+expectIncludes(mensManicure, "bez lakovania", "men's manicure page says there is no polish")
+expectNotIncludes(mensManicure, "klientky", "men's manicure page does not speak to women only")
+expectIncludes(home, "Robíte aj pánsku manikúru?", "home FAQ covers men's manicure")
+expectIncludes(home, 'href="/sluzby/panska-manikura-trnava"', "home links to men's manicure")
+expectIncludes(readBuiltFile(".next/server/app/sluzby/manikura-trnava.html"), "Je manikúra aj pre mužov?", "manicure page points men to their page")
+expectIncludes(giftCard, "pánsku manikúru", "gift card mentions men's manicure")
+expectIncludes(
+  readBuiltFile(".next/server/app/llms.txt.body"),
+  `[Pánska manikúra Trnava](${baseUrl}/sluzby/panska-manikura-trnava)`,
+  "llms.txt lists men's manicure"
+)
 
 expectIncludes(
   readBuiltFile(".next/server/app/blog/ako-dlho-vydrzia-gelove-nechty.html"),

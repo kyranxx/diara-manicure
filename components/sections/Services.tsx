@@ -77,6 +77,12 @@ export function Services({ services, bookingUrl, t }: ServicesProps) {
                         >
                             {t.footer.manicure}
                         </Link>
+                        <Link
+                            href="/sluzby/panska-manikura-trnava"
+                            className="rounded-full border border-primary/10 px-4 py-2 text-muted-foreground transition-colors hover:text-primary"
+                        >
+                            {t.footer.mensManicure}
+                        </Link>
                     </div>
 
                 </div>

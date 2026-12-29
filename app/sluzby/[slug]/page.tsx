@@ -227,7 +227,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
           {serviceReviews.length > 0 && (
             <section className="px-6 py-14">
               <div className="mx-auto max-w-6xl">
-                <h2 className="text-3xl font-light tracking-tight text-black dark:text-white">Čo hovoria klientky</h2>
+                <h2 className="text-3xl font-light tracking-tight text-black dark:text-white">Recenzie nášho salónu</h2>
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {serviceReviews.map((review) => (
                     <figure
