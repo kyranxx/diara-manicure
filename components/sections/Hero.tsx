@@ -40,14 +40,14 @@ function SlovakFlagIcon() {
 
 export function Hero({ bookingUrl, t, showGiftCardPromo }: HeroProps) {
     return (
-        <section className="relative min-h-[auto] md:min-h-[90vh] xl:min-h-[860px] flex flex-col justify-start pt-20 md:pt-20 pb-10 items-center text-center px-6 overflow-hidden bg-beige dark:bg-[#050403]">
+        <section className="relative min-h-[auto] md:min-h-[90vh] xl:min-h-[860px] flex flex-col justify-start pt-[72px] md:pt-20 pb-10 items-center text-center px-6 overflow-hidden bg-beige dark:bg-[#050403]">
             {/* Background Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-40 pointer-events-none">
                 <div className="absolute -top-[20%] -left-[10%] size-[50%] rounded-full bg-gradient-to-br from-primary/5 to-transparent blur-3xl" />
                 <div className="absolute top-[40%] -right-[10%] size-[40%] rounded-full bg-gradient-to-bl from-primary/5 to-transparent blur-3xl" />
             </div>
 
-            <div className={`relative mx-auto mt-12 w-full max-w-[470px] sm:max-w-[540px] md:mt-4 md:max-w-[780px] ${showGiftCardPromo ? "mb-8" : "mb-24 md:mb-12"}`}>
+            <div className={`relative mx-auto w-full max-w-[470px] sm:max-w-[540px] md:mt-4 md:max-w-[780px] ${showGiftCardPromo ? "mb-8" : "mb-7 md:mb-12"}`}>
                 <ThemeAwareLogo
                     alt={t.hero.logoAlt}
                     width={1536}
