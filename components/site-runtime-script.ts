@@ -321,6 +321,16 @@ export const siteRuntimeScript = String.raw`
       const buttons = Array.from(overlay.querySelectorAll("button"));
       const opener = document.activeElement;
       let current = index;
+      let neighbours = [];
+      // Once the open photo is in, fetch the previous and next one, so the arrows show them at once.
+      // They stay in a variable so the browser does not drop them.
+      img.addEventListener("load", () => {
+        neighbours = [current - 1, current + 1].map((position) => {
+          const photo = new Image();
+          photo.src = images[(position + images.length) % images.length].src;
+          return photo;
+        });
+      });
       function render() {
         img.src = images[current].src;
         img.alt = images[current].alt;
